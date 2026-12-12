@@ -12,7 +12,7 @@
  * Requires PHP:      8.0
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.0
- * WC tested up to:   9.9
+ * WC tested up to:   11.3
  *
  * @package ReList_Lite_For_WooCommerce
  */
