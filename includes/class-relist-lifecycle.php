@@ -172,13 +172,12 @@ class ReList_Lifecycle {
 
 		$ids = get_posts(
 			array(
-				'post_type'        => 'product',
-				'post_status'      => $statuses,
-				'posts_per_page'   => -1,
-				'fields'           => 'ids',
-				'suppress_filters' => true,
+				'post_type'      => 'product',
+				'post_status'    => $statuses,
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- only runs when a product is trashed, restored or deleted.
-				'meta_query'       => array(
+				'meta_query'     => array(
 					array(
 						'key'   => '_is_return_item',
 						'value' => 'yes',
