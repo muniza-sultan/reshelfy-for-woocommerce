@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="relist-panel" id="relist-panel">
 
 	<button type="button" class="relist-panel__toggle" id="relist-panel-toggle" aria-expanded="false" aria-controls="relist-panel-content">
-		<?php echo esc_html( ReList_Product::get_panel_label() ); ?>
+		<?php echo esc_html( ReList_Product::get_panel_label( $product ) ); ?>
 	</button>
 
 	<div class="relist-panel__content" id="relist-panel-content" hidden>

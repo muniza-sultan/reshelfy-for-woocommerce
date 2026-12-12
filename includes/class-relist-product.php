@@ -351,10 +351,25 @@ class ReList_Product {
 	/**
 	 * The label shown on the collapsed toggle on the product page.
 	 *
+	 * @param \WC_Product|null $product The product (or, for a variable product,
+	 *                                  the selected variation) the panel is for.
 	 * @return string
 	 */
-	public static function get_panel_label(): string {
-		return __( 'More buying options', 'relist-lite-for-woocommerce' );
+	public static function get_panel_label( ?\WC_Product $product = null ): string {
+		$default = __( 'More buying options', 'relist-lite-for-woocommerce' );
+
+		/**
+		 * Filters the label on the toggle that opens the return items panel.
+		 *
+		 * An empty value falls back to the default label.
+		 *
+		 * @since 1.0.0
+		 * @param string           $label   The label. Default 'More buying options'.
+		 * @param \WC_Product|null $product The product (or selected variation) the panel is for.
+		 */
+		$label = trim( wp_strip_all_tags( (string) apply_filters( 'relist_panel_label', $default, $product ) ) );
+
+		return ( '' !== $label ) ? $label : $default;
 	}
 
 	/**

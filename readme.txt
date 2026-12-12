@@ -77,6 +77,9 @@ No. This is checked in the admin form and again on the server.
 = Will it work with my theme? =
 ReList Lite hooks into the standard `woocommerce_single_product_summary` action, so it works with any theme that uses WooCommerce's default product page. Page builders that replace the product page template entirely, and the fully block-based product template, may skip that hook.
 
+= Can I change the "More buying options" text? =
+Yes, with the `relist_panel_label` filter (see Hooks & Filters below). Translation plugins such as Loco Translate can also change it without code.
+
 = Can I restyle the panel? =
 Yes. All markup uses `relist-` prefixed classes, and the panel exposes CSS custom properties for quick reskinning. See Hooks & Filters below.
 
@@ -91,6 +94,10 @@ Yes. All markup uses `relist-` prefixed classes, and the panel exposes CSS custo
 Example: SKUs like `TSHIRT-RED-OB1` for open-box stock:
 
 `add_filter( 'relist_sku_prefix', function () { return 'OB'; } );`
+
+`relist_panel_label` - filters the text on the toggle that opens the panel. Default "More buying options". Receives the label and the product (or, for a variable product, the selected variation).
+
+Example: `add_filter( 'relist_panel_label', function () { return 'Open-box deals'; } );`
 
 `relist_panel_subtitle` - filters the text shown above the list of return items. Receives the default text and the product (or, for a variable product, the selected variation).
 
