@@ -1,213 +1,328 @@
-# Copyright (C) 2026 ReList Lite for WooCommerce
-# This file is distributed under the GPLv2 (or later).
+# Copyright (C) 2026 Muniza Sultan
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ReList Lite for WooCommerce 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/relist-lite-for-woocommerce\n"
+"Project-Id-Version: ReList Lite for WooCommerce\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-28T00:31:15+00:00\n"
-"PO-Revision-Date: 2026-08-28T00:31:15+00:00\n"
-"X-Generator: manual-extract\n"
+"POT-Creation-Date: 2026-12-12T19:17:23+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: relist-lite-for-woocommerce\n"
 
+#. Plugin Name of the plugin
+#: relist-lite-for-woocommerce.php
+msgid "ReList Lite for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: relist-lite-for-woocommerce.php
+msgid "Turn returned products into new sales. List open-box and used items directly on the original product page."
+msgstr ""
+
+#. Author of the plugin
+#: relist-lite-for-woocommerce.php
+msgid "Muniza Sultan"
+msgstr ""
+
+#: admin/views/meta-box.php:28
 msgid "Applies to"
 msgstr ""
 
+#: admin/views/meta-box.php:30
+msgid "SKU"
+msgstr ""
+
+#: admin/views/meta-box.php:31 admin/views/meta-box.php:125 includes/class-relist-security.php:248 includes/class-relist-security.php:288
 msgid "Condition"
 msgstr ""
 
+#: admin/views/meta-box.php:32
 msgid "Note"
 msgstr ""
 
+#: admin/views/meta-box.php:33 admin/views/meta-box.php:150
 msgid "Price"
 msgstr ""
 
+#: admin/views/meta-box.php:34
 msgid "Stock"
 msgstr ""
 
+#: admin/views/meta-box.php:35
 msgid "Actions"
 msgstr ""
 
+#: admin/views/meta-box.php:44
 msgid "(variation no longer exists)"
 msgstr ""
 
+#: admin/views/meta-box.php:67
 msgid "Edit"
 msgstr ""
 
+#: admin/views/meta-box.php:71
 msgid "Delete"
 msgstr ""
 
+#: admin/views/meta-box.php:83
 msgid "No return items yet. Add one below."
 msgstr ""
 
+#: admin/views/meta-box.php:92 includes/class-relist-admin.php:350
 msgid "Add a return item"
 msgstr ""
 
+#: admin/views/meta-box.php:110
 msgid "Variation"
 msgstr ""
 
+#: admin/views/meta-box.php:114
 msgid "-- Select a variation --"
 msgstr ""
 
+#: admin/views/meta-box.php:119
 msgid "This is a variable product - pick which specific variation the returned unit is."
 msgstr ""
 
+#: admin/views/meta-box.php:129
 msgid "-- Select condition --"
 msgstr ""
 
+#: admin/views/meta-box.php:140 includes/class-relist-security.php:255 includes/class-relist-security.php:296
 msgid "Condition note"
 msgstr ""
 
+#: admin/views/meta-box.php:144
 msgid "e.g. Minor scratch on back panel, fully functional."
 msgstr ""
 
+#: admin/views/meta-box.php:145
 msgid "Shown to the customer on the product page."
 msgstr ""
 
+#: admin/views/meta-box.php:161
 msgid "Select a variation above to see its original price."
 msgstr ""
 
 #. translators: %s: original product price
+#: admin/views/meta-box.php:168
 msgid "Original price: %s"
 msgstr ""
 
+#: admin/views/meta-box.php:178
 msgid "Quantity"
 msgstr ""
 
+#: admin/views/meta-box.php:183
 msgid "Usually 1 for a single returned unit."
 msgstr ""
 
+#: admin/views/meta-box.php:190 includes/class-relist-admin.php:351
 msgid "Add return item"
 msgstr ""
 
+#: admin/views/meta-box.php:193
 msgid "Cancel"
 msgstr ""
 
-msgid "More buying options"
-msgstr ""
-
+#: frontend/views/pdp-panel.php:38
 msgid "Returned or open-box units available at a discount."
 msgstr ""
 
+#: frontend/views/pdp-panel.php:86
 msgid "Add to cart"
 msgstr ""
 
+#: frontend/views/pdp-panel.php:90
 msgid "Out of stock"
 msgstr ""
 
+#: includes/class-relist-admin.php:52
 msgid "ReList - Return Items"
 msgstr ""
 
+#: includes/class-relist-admin.php:68
 msgid "This product is itself a ReList return item."
 msgstr ""
 
 #. translators: 1: variation attribute summary, 2: variation SKU
+#: includes/class-relist-admin.php:105
 msgid "%1$s (SKU: %2$s)"
 msgstr ""
 
+#: includes/class-relist-admin.php:125
 msgid "Returns"
 msgstr ""
 
+#: includes/class-relist-admin.php:149
 msgid "View parent"
 msgstr ""
 
+#. translators: %d: number of return items
+#: includes/class-relist-admin.php:160
+msgid "%d return item"
+msgid_plural "%d return items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-relist-admin.php:186
+msgid "Return item"
+msgstr ""
+
+#: includes/class-relist-admin.php:223
+msgid "View original"
+msgstr ""
+
+#: includes/class-relist-admin.php:243
 msgid "All products"
 msgstr ""
 
+#: includes/class-relist-admin.php:245
 msgid "ReList return items only"
 msgstr ""
 
+#: includes/class-relist-admin.php:248
 msgid "Products with return items"
 msgstr ""
 
+#: includes/class-relist-admin.php:352
+msgid "Edit return item"
+msgstr ""
+
+#: includes/class-relist-admin.php:353
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-relist-admin.php:354
 msgid "Are you sure you want to delete this return item? This cannot be undone."
 msgstr ""
 
+#: includes/class-relist-admin.php:355
 msgid "Saving…"
 msgstr ""
 
+#: includes/class-relist-admin.php:356
 msgid "Saved!"
 msgstr ""
 
+#: includes/class-relist-admin.php:357 includes/class-relist-frontend.php:137
 msgid "Something went wrong. Please try again."
 msgstr ""
 
+#: includes/class-relist-admin.php:358
 msgid "Please select a condition."
 msgstr ""
 
+#. translators: %s: condition label, e.g. "Acceptable"
+#: includes/class-relist-admin.php:360
+msgid "%s (no longer offered)"
+msgstr ""
+
+#: includes/class-relist-admin.php:361
 msgid "Please enter a valid price."
 msgstr ""
 
+#: includes/class-relist-admin.php:362
 msgid "Please select which variation this return item is for."
 msgstr ""
 
+#: includes/class-relist-admin.php:363
 msgid "Original price:"
 msgstr ""
 
+#: includes/class-relist-admin.php:364
 msgid "Price cannot be greater than the original product price."
 msgstr ""
 
+#: includes/class-relist-admin.php:377 includes/class-relist-admin.php:420
 msgid "Permission denied."
 msgstr ""
 
+#: includes/class-relist-admin.php:396
 msgid "Invalid product."
 msgstr ""
 
+#: includes/class-relist-admin.php:407
 msgid "Return item saved."
 msgstr ""
 
+#: includes/class-relist-admin.php:426
 msgid "Invalid return item."
 msgstr ""
 
+#: includes/class-relist-admin.php:435
 msgid "Return item deleted."
 msgstr ""
 
+#: includes/class-relist-frontend.php:136
 msgid "Added to cart!"
 msgstr ""
 
+#: includes/class-relist-product.php:40
 msgid "Like New"
 msgstr ""
 
+#: includes/class-relist-product.php:41
 msgid "Very Good"
 msgstr ""
 
+#: includes/class-relist-product.php:42
 msgid "Good"
 msgstr ""
 
+#: includes/class-relist-product.php:43
 msgid "Acceptable"
 msgstr ""
 
+#: includes/class-relist-product.php:103
 msgid "Parent product not found."
 msgstr ""
 
+#: includes/class-relist-product.php:109
 msgid "Invalid condition value."
 msgstr ""
 
+#: includes/class-relist-product.php:115
 msgid "Price must be greater than zero."
 msgstr ""
 
+#: includes/class-relist-product.php:120 includes/class-relist-product.php:227
 msgid "Return item price cannot be greater than the original product price."
 msgstr ""
 
+#: includes/class-relist-product.php:186
 msgid "Failed to save return product."
 msgstr ""
 
+#: includes/class-relist-product.php:211 includes/class-relist-product.php:262
 msgid "Product is not a ReList return item."
 msgstr ""
 
+#: includes/class-relist-product.php:216
 msgid "Return product not found."
 msgstr ""
 
+#: includes/class-relist-product.php:386
+msgid "More buying options"
+msgstr ""
+
+#: includes/class-relist-security.php:175
 msgid "Product not found."
 msgstr ""
 
+#: includes/class-relist-security.php:210
 msgid "This item is no longer available."
 msgstr ""
 
+#: includes/class-relist-security.php:220
 msgid "Sorry, this return item is out of stock."
 msgstr ""
 
+#: relist-lite-for-woocommerce.php:31
+msgid "ReList Lite for WooCommerce is not running because another version of ReList is active. Deactivate the other ReList plugin to use ReList Lite."
+msgstr ""
+
+#: relist-lite-for-woocommerce.php:59
 msgid "ReList Lite for WooCommerce requires WooCommerce 8.0 or higher to be installed and active."
 msgstr ""

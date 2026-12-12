@@ -1,4 +1,4 @@
-/* ReList for WooCommerce - Admin JS */
+/* ReList Lite for WooCommerce - Admin JS */
 /* global relistAdmin, jQuery */
 
 ( function ( $ ) {
@@ -70,8 +70,8 @@
 			}
 		}
 
-		$formTitle.text( 'Add a return item' );
-		$saveBtn.text( 'Add return item' );
+		$formTitle.text( relistAdmin.i18n.addTitle );
+		$saveBtn.text( relistAdmin.i18n.addButton );
 		$cancelBtn.hide();
 		clearFeedback();
 	}
@@ -120,8 +120,8 @@
 			$variationSelect.prop( 'disabled', true );
 		}
 
-		$formTitle.text( 'Edit return item' );
-		$saveBtn.text( 'Save changes' );
+		$formTitle.text( relistAdmin.i18n.editTitle );
+		$saveBtn.text( relistAdmin.i18n.saveChanges );
 		$cancelBtn.show();
 
 		$( 'html, body' ).animate(

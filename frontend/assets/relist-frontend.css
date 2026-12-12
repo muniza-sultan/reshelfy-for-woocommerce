@@ -1,4 +1,4 @@
-/* ReList for WooCommerce - Frontend Styles */
+/* ReList Lite for WooCommerce - Frontend Styles */
 
 /*
  * Theming hooks: override any of these custom properties from your own
@@ -21,12 +21,8 @@
 	--relist-badge-color: #37474f;
 
 	display: block;
-	/* Some themes (e.g. Astra) lay out form.cart's quantity input and Add to
-	 * Cart button as a flex row; when the panel renders at the "before/after
-	 * Add to Cart button" position it becomes a flex item of that same row.
-	 * flex-basis: 100% forces it onto its own line there. It's a no-op when
-	 * the panel isn't inside a flex container (e.g. the default bottom-of-
-	 * summary position), since width: 100% already does the job there. */
+	/* Always take a full-width line of its own, also in themes (e.g. Astra)
+	 * that lay out parts of the product summary as a flex row. */
 	width: 100%;
 	flex: 1 0 100%;
 	margin: 12px 0;

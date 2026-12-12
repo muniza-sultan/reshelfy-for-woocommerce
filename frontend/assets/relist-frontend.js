@@ -1,4 +1,4 @@
-/* ReList for WooCommerce - Frontend JS */
+/* ReList Lite for WooCommerce - Frontend JS */
 /* global relistFrontend, jQuery */
 
 ( function ( $ ) {

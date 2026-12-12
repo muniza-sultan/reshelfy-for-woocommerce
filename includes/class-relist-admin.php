@@ -347,6 +347,10 @@ class ReList_Admin {
 				'variationPriceValues' => $variation_price_values,
 				'originalPriceValue'   => $original_price_value,
 				'i18n'                 => array(
+					'addTitle'             => __( 'Add a return item', 'relist-lite-for-woocommerce' ),
+					'addButton'            => __( 'Add return item', 'relist-lite-for-woocommerce' ),
+					'editTitle'            => __( 'Edit return item', 'relist-lite-for-woocommerce' ),
+					'saveChanges'          => __( 'Save changes', 'relist-lite-for-woocommerce' ),
 					'confirmDelete'        => __( 'Are you sure you want to delete this return item? This cannot be undone.', 'relist-lite-for-woocommerce' ),
 					'saving'               => __( 'Saving…', 'relist-lite-for-woocommerce' ),
 					'saved'                => __( 'Saved!', 'relist-lite-for-woocommerce' ),

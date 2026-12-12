@@ -1,6 +1,6 @@
 <?php
 /**
- * Core class for ReList for WooCommerce.
+ * Core class for ReList Lite for WooCommerce.
  *
  * Singleton that bootstraps and loads all plugin modules.
  *
