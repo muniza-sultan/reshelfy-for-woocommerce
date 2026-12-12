@@ -1,0 +1,18 @@
+# Build output from bin/deploy.sh
+/build/
+/dist/
+
+# Local machine settings for bin/deploy.sh
+/.deploy.env
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/

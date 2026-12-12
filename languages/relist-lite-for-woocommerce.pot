@@ -1,0 +1,213 @@
+# Copyright (C) 2026 ReList Lite for WooCommerce
+# This file is distributed under the GPLv2 (or later).
+msgid ""
+msgstr ""
+"Project-Id-Version: ReList Lite for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/relist-lite-for-woocommerce\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-28T00:31:15+00:00\n"
+"PO-Revision-Date: 2026-08-28T00:31:15+00:00\n"
+"X-Generator: manual-extract\n"
+"X-Domain: relist-lite-for-woocommerce\n"
+
+msgid "Applies to"
+msgstr ""
+
+msgid "Condition"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "Stock"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "(variation no longer exists)"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "No return items yet. Add one below."
+msgstr ""
+
+msgid "Add a return item"
+msgstr ""
+
+msgid "Variation"
+msgstr ""
+
+msgid "-- Select a variation --"
+msgstr ""
+
+msgid "This is a variable product - pick which specific variation the returned unit is."
+msgstr ""
+
+msgid "-- Select condition --"
+msgstr ""
+
+msgid "Condition note"
+msgstr ""
+
+msgid "e.g. Minor scratch on back panel, fully functional."
+msgstr ""
+
+msgid "Shown to the customer on the product page."
+msgstr ""
+
+msgid "Select a variation above to see its original price."
+msgstr ""
+
+#. translators: %s: original product price
+msgid "Original price: %s"
+msgstr ""
+
+msgid "Quantity"
+msgstr ""
+
+msgid "Usually 1 for a single returned unit."
+msgstr ""
+
+msgid "Add return item"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "More buying options"
+msgstr ""
+
+msgid "Returned or open-box units available at a discount."
+msgstr ""
+
+msgid "Add to cart"
+msgstr ""
+
+msgid "Out of stock"
+msgstr ""
+
+msgid "ReList - Return Items"
+msgstr ""
+
+msgid "This product is itself a ReList return item."
+msgstr ""
+
+#. translators: 1: variation attribute summary, 2: variation SKU
+msgid "%1$s (SKU: %2$s)"
+msgstr ""
+
+msgid "Returns"
+msgstr ""
+
+msgid "View parent"
+msgstr ""
+
+msgid "All products"
+msgstr ""
+
+msgid "ReList return items only"
+msgstr ""
+
+msgid "Products with return items"
+msgstr ""
+
+msgid "Are you sure you want to delete this return item? This cannot be undone."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Saved!"
+msgstr ""
+
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+msgid "Please select a condition."
+msgstr ""
+
+msgid "Please enter a valid price."
+msgstr ""
+
+msgid "Please select which variation this return item is for."
+msgstr ""
+
+msgid "Original price:"
+msgstr ""
+
+msgid "Price cannot be greater than the original product price."
+msgstr ""
+
+msgid "Permission denied."
+msgstr ""
+
+msgid "Invalid product."
+msgstr ""
+
+msgid "Return item saved."
+msgstr ""
+
+msgid "Invalid return item."
+msgstr ""
+
+msgid "Return item deleted."
+msgstr ""
+
+msgid "Added to cart!"
+msgstr ""
+
+msgid "Like New"
+msgstr ""
+
+msgid "Very Good"
+msgstr ""
+
+msgid "Good"
+msgstr ""
+
+msgid "Acceptable"
+msgstr ""
+
+msgid "Parent product not found."
+msgstr ""
+
+msgid "Invalid condition value."
+msgstr ""
+
+msgid "Price must be greater than zero."
+msgstr ""
+
+msgid "Return item price cannot be greater than the original product price."
+msgstr ""
+
+msgid "Failed to save return product."
+msgstr ""
+
+msgid "Product is not a ReList return item."
+msgstr ""
+
+msgid "Return product not found."
+msgstr ""
+
+msgid "Product not found."
+msgstr ""
+
+msgid "This item is no longer available."
+msgstr ""
+
+msgid "Sorry, this return item is out of stock."
+msgstr ""
+
+msgid "ReList Lite for WooCommerce requires WooCommerce 8.0 or higher to be installed and active."
+msgstr ""

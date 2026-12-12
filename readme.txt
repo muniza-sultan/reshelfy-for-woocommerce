@@ -1,0 +1,105 @@
+=== ReList Lite for WooCommerce ===
+Contributors:      munizasultan
+Tags:              woocommerce, returns, open box, used products, refurbished
+Requires at least: 6.5
+Tested up to:      7.2
+Requires PHP:      8.0
+Stable tag:        1.0.0
+License:           GPLv2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+
+Turn returned products into new sales. List open-box and used items directly on the original product page.
+
+== Description ==
+
+**ReList Lite for WooCommerce** lets store admins record returned or open-box units with a condition grade, price and note, then sell them from the original product page at a discount.
+
+There are no separate pages and no duplicate products in your catalog. Customers see a small "More buying options" link under the product summary and click it to see the available return items.
+
+Return items work for both simple and variable products. For a variable product, pick the exact variation a returned unit belongs to, and its attributes (color, size and so on) carry over automatically.
+
+= How it works =
+
+1. Open any product in your WooCommerce admin.
+2. In the **ReList - Return Items** box, add a returned unit with its condition, price and note. For a variable product, pick which variation the unit is.
+3. The return item appears on the product page behind a "More buying options" toggle.
+4. Customers add it to the cart and check out as usual.
+5. When its stock reaches zero, the item drops out of the panel automatically.
+
+= Features =
+
+* Four condition grades: Like New, Very Good, Good, Acceptable
+* A condition note per return item, shown to customers
+* A separate price per return item, which can never be set above the original product's price
+* Works with variable products: pick the exact variation, and its attributes are copied onto the return item
+* A collapsible panel at the bottom of the product summary, so it never gets in the way
+* Stock management: an item hides itself when sold out
+* Return items are hidden from the catalog, search and REST API
+* The condition is shown in the cart, on orders and in emails
+* Theming-friendly: CSS custom properties and developer filters (see below)
+* Translation-ready
+* Clean uninstall: removes all plugin data when deleted
+
+== Installation ==
+
+1. Install and activate WooCommerce 8.0 or higher.
+2. In WordPress, go to **Plugins > Add New**, search for "ReList Lite", then install and activate it. Or upload the plugin folder to `/wp-content/plugins/` and activate it from the **Plugins** screen.
+3. Open any product and use the **ReList - Return Items** box to add your first return item.
+
+== Frequently Asked Questions ==
+
+= Do return items appear in my shop or search results? =
+No. Return items are hidden from the catalog, search and REST API. They only appear on the original product's page.
+
+= What happens when a return item sells out? =
+It drops out of the "More buying options" panel automatically once stock reaches zero.
+
+= Can I have several return items for one product? =
+Yes. Add as many as you have returned units, each with its own condition, price, note and stock quantity.
+
+= Can I add a return item for a specific variation? =
+Yes. On a variable product, a variation picker lets you choose exactly which variation the returned unit is.
+
+= Can I change the condition grades? =
+Developers can use the `relist_conditions` filter (see Hooks & Filters below).
+
+= Can a return item's price be higher than the original product? =
+No. This is checked in the admin form and again on the server.
+
+= Will it work with my theme? =
+ReList Lite hooks into the standard `woocommerce_single_product_summary` action, so it works with any theme that uses WooCommerce's default product page. Page builders that replace the product page template entirely, and the fully block-based product template, may skip that hook.
+
+= Can I restyle the panel? =
+Yes. All markup uses `relist-` prefixed classes, and the panel exposes CSS custom properties for quick reskinning. See Hooks & Filters below.
+
+== Hooks & Filters ==
+
+`relist_conditions` - filters the list of condition grades. Receives an array of `key => label`.
+
+`relist_panel_subtitle` - filters the text shown above the list of return items. Receives the default text and the product (or, for a variable product, the selected variation).
+
+`relist_load_frontend_styles` - return `false` to stop the plugin's stylesheet from loading. The panel's JavaScript still loads, since the toggle needs it.
+
+CSS custom properties, declared on `.relist-panel`: `--relist-accent`, `--relist-accent-hover`, `--relist-radius`, `--relist-item-radius`, `--relist-border-color`, `--relist-item-border-color`, `--relist-bg`, `--relist-item-bg`, `--relist-text-muted`, `--relist-price-color`, `--relist-badge-bg`, `--relist-badge-color`.
+
+Example:
+
+`.relist-panel { --relist-accent: #d4af37; --relist-radius: 0; }`
+
+== Screenshots ==
+
+1. The ReList box on the product edit screen, for adding and managing return items.
+2. The variation picker shown for a variable product.
+3. The "More buying options" panel, collapsed, as customers see it.
+4. The panel expanded, showing available return items.
+5. The condition label shown in the cart.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+Initial release.

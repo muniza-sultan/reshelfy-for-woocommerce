@@ -1,0 +1,22 @@
+# Files and folders that never ship in the plugin.
+# Used by bin/deploy.sh for the local install and, later, the WordPress.org SVN push.
+# One path per line, relative to the repo root.
+.git
+.github
+.gitignore
+.gitattributes
+.distignore
+.deploy.env
+.deploy.env.example
+.wordpress-org
+.vscode
+.idea
+bin
+build
+dist
+node_modules
+vendor
+composer.json
+composer.lock
+phpcs.xml.dist
+README.md
