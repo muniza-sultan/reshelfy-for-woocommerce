@@ -91,6 +91,15 @@ defined( 'ABSPATH' ) || exit;
 			<?php esc_html_e( 'Add a return item', 'relist-lite-for-woocommerce' ); ?>
 		</h4>
 
+		<?php
+		/*
+		 * These fields sit inside the product edit form, but they are saved over AJAX
+		 * by relist-admin.js, which also validates them. form="relist-return-item-form"
+		 * points at a form that doesn't exist, so the browser leaves them out of the
+		 * product's Publish / Update submit: no "Please select an item" blocking the
+		 * save, and nothing extra posted with the product.
+		 */
+		?>
 		<input type="hidden" id="relist-return-item-id" value="">
 
 		<table class="form-table relist-form-table">
@@ -100,7 +109,7 @@ defined( 'ABSPATH' ) || exit;
 						<label for="relist-variation-id"><?php esc_html_e( 'Variation', 'relist-lite-for-woocommerce' ); ?> <span class="required">*</span></label>
 					</th>
 					<td>
-						<select id="relist-variation-id" name="relist_variation_id" class="relist-variation-select" required>
+						<select id="relist-variation-id" form="relist-return-item-form" class="relist-variation-select">
 							<option value=""><?php esc_html_e( '-- Select a variation --', 'relist-lite-for-woocommerce' ); ?></option>
 							<?php foreach ( $variations as $variation_id => $label ) : ?>
 								<option value="<?php echo esc_attr( $variation_id ); ?>"><?php echo esc_html( $label ); ?></option>
@@ -115,7 +124,7 @@ defined( 'ABSPATH' ) || exit;
 					<label for="relist-condition"><?php esc_html_e( 'Condition', 'relist-lite-for-woocommerce' ); ?> <span class="required">*</span></label>
 				</th>
 				<td>
-					<select id="relist-condition" name="relist_condition" required>
+					<select id="relist-condition" form="relist-return-item-form">
 						<option value=""><?php esc_html_e( '-- Select condition --', 'relist-lite-for-woocommerce' ); ?></option>
 						<?php foreach ( ReList_Product::$conditions as $key => $label ) : ?>
 							<option value="<?php echo esc_attr( $key ); ?>">
@@ -130,7 +139,7 @@ defined( 'ABSPATH' ) || exit;
 					<label for="relist-condition-note"><?php esc_html_e( 'Condition note', 'relist-lite-for-woocommerce' ); ?></label>
 				</th>
 				<td>
-					<textarea id="relist-condition-note" name="relist_condition_note" rows="3"
+					<textarea id="relist-condition-note" form="relist-return-item-form" rows="3"
 						placeholder="<?php esc_attr_e( 'e.g. Minor scratch on back panel, fully functional.', 'relist-lite-for-woocommerce' ); ?>"></textarea>
 					<p class="description"><?php esc_html_e( 'Shown to the customer on the product page.', 'relist-lite-for-woocommerce' ); ?></p>
 				</td>
@@ -143,9 +152,9 @@ defined( 'ABSPATH' ) || exit;
 				$relist_price_max = ! $is_variable ? (float) wc_get_product( $post->ID )->get_price() : null;
 				?>
 				<td>
-					<input type="number" id="relist-price" name="relist_price"
+					<input type="number" id="relist-price" form="relist-return-item-form"
 						min="0.01" <?php echo ( $relist_price_max > 0 ) ? 'max="' . esc_attr( $relist_price_max ) . '"' : ''; ?>
-						step="0.01" placeholder="0.00" required>
+						step="0.01" placeholder="0.00">
 					<?php if ( $is_variable ) : ?>
 						<p class="description" id="relist-original-price">
 							<?php esc_html_e( 'Select a variation above to see its original price.', 'relist-lite-for-woocommerce' ); ?>
@@ -168,7 +177,7 @@ defined( 'ABSPATH' ) || exit;
 					<label for="relist-quantity"><?php esc_html_e( 'Quantity', 'relist-lite-for-woocommerce' ); ?></label>
 				</th>
 				<td>
-					<input type="number" id="relist-quantity" name="relist_quantity"
+					<input type="number" id="relist-quantity" form="relist-return-item-form"
 						min="1" step="1" value="1">
 					<p class="description"><?php esc_html_e( 'Usually 1 for a single returned unit.', 'relist-lite-for-woocommerce' ); ?></p>
 				</td>
