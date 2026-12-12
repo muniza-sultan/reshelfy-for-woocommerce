@@ -110,3 +110,15 @@
 	margin: 0 0 12px;
 	font-size: 14px;
 }
+
+/* Product list: grey one-line label under a return item's name. */
+.wp-list-table .column-name .relist-list-label {
+	display: block;
+	margin-top: 2px;
+	max-width: 100%;
+	overflow: hidden;
+	color: #646970;
+	font-size: 12px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}

@@ -26,6 +26,11 @@ class ReList_Admin {
 		add_filter( 'manage_product_posts_columns', array( __CLASS__, 'add_product_list_column' ) );
 		add_action( 'manage_product_posts_custom_column', array( __CLASS__, 'render_product_list_column' ), 10, 2 );
 
+		// In the product list, label return items under their name (after
+		// WooCommerce's own name column output) and link back to the original.
+		add_action( 'manage_product_posts_custom_column', array( __CLASS__, 'render_return_item_label' ), 20, 2 );
+		add_filter( 'post_row_actions', array( __CLASS__, 'add_view_original_row_action' ), 10, 2 );
+
 		// Admin product list filter dropdown.
 		add_action( 'restrict_manage_posts', array( __CLASS__, 'add_filter_dropdown' ) );
 		add_filter( 'parse_query', array( __CLASS__, 'filter_by_return_items' ) );
@@ -162,6 +167,67 @@ class ReList_Admin {
 	}
 
 	/**
+	 * Under a return item's name in the product list, show a one-line grey label:
+	 * "Return item · <condition> · "<start of the note>"". It is cut to one line
+	 * with CSS; hovering shows the full note.
+	 *
+	 * @param string $column  Column key.
+	 * @param int    $post_id Product post ID.
+	 */
+	public static function render_return_item_label( string $column, int $post_id ): void {
+		if ( 'name' !== $column || ! ReList_Product::is_return_item( $post_id ) ) {
+			return;
+		}
+
+		$condition = (string) get_post_meta( $post_id, '_return_condition', true );
+		$note      = trim( (string) get_post_meta( $post_id, '_return_condition_note', true ) );
+
+		$parts = array(
+			__( 'Return item', 'relist-lite-for-woocommerce' ),
+			ReList_Product::get_condition_label( $condition ),
+		);
+
+		if ( '' !== $note ) {
+			// The CSS cuts the line to fit; this only stops very long notes being sent at all.
+			$note_one_line = preg_replace( '/\s+/', ' ', $note );
+			$parts[]       = '“' . wp_html_excerpt( $note_one_line, 120, '…' ) . '”';
+		}
+
+		printf(
+			'<span class="relist-list-label" title="%1$s">%2$s</span>',
+			esc_attr( $note ),
+			esc_html( implode( ' · ', $parts ) )
+		);
+	}
+
+	/**
+	 * Add a "View original" link to a return item's row actions in the product list.
+	 *
+	 * @param array<string, string> $actions Row action links.
+	 * @param \WP_Post              $post    The post in this row.
+	 * @return array<string, string>
+	 */
+	public static function add_view_original_row_action( array $actions, \WP_Post $post ): array {
+		if ( 'product' !== $post->post_type || ! ReList_Product::is_return_item( $post->ID ) ) {
+			return $actions;
+		}
+
+		$parent_id    = (int) get_post_meta( $post->ID, '_return_parent_id', true );
+		$container_id = $parent_id ? ReList_Product::resolve_container_id( $parent_id ) : 0;
+		$edit_link    = $container_id ? get_edit_post_link( $container_id ) : '';
+
+		if ( $edit_link ) {
+			$actions['relist_view_original'] = sprintf(
+				'<a href="%1$s">%2$s</a>',
+				esc_url( $edit_link ),
+				esc_html__( 'View original', 'relist-lite-for-woocommerce' )
+			);
+		}
+
+		return $actions;
+	}
+
+	/**
 	 * Add a filter dropdown to the product list to show only return items.
 	 *
 	 * @param string $post_type Current post type.
@@ -217,7 +283,7 @@ class ReList_Admin {
 	 * @param string $hook Current admin page hook.
 	 */
 	public static function enqueue_assets( string $hook ): void {
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php', 'edit.php' ), true ) ) {
 			return;
 		}
 
@@ -232,6 +298,11 @@ class ReList_Admin {
 			array(),
 			RELIST_VERSION
 		);
+
+		// The product list only needs the styles (Returns column, return item label).
+		if ( 'edit.php' === $hook ) {
+			return;
+		}
 
 		wp_enqueue_script(
 			'relist-admin',
