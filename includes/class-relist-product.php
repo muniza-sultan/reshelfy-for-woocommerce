@@ -145,7 +145,12 @@ class ReList_Product {
 		$return_product->set_stock_status( 'instock' );
 		$return_product->set_catalog_visibility( 'hidden' );
 		$return_product->set_status( 'publish' );
-		$return_product->set_sku( self::generate_sku( $parent_id ) );
+		try {
+			$return_product->set_sku( self::generate_sku( $parent_id, $condition ) );
+		} catch ( \WC_Data_Exception $e ) {
+			// A filtered SKU WooCommerce rejects: save the item without a SKU rather than fail.
+			$return_product->set_sku( '' );
+		}
 
 		// Save the product to get an ID.
 		$return_product_id = $return_product->save();
@@ -386,7 +391,7 @@ class ReList_Product {
 	 * @param int $product_id A product or variation ID, e.g. from _return_parent_id.
 	 * @return int
 	 */
-	private static function resolve_container_id( int $product_id ): int {
+	public static function resolve_container_id( int $product_id ): int {
 		$product = wc_get_product( $product_id );
 		if ( $product && $product->get_parent_id() ) {
 			return $product->get_parent_id();
@@ -472,16 +477,62 @@ class ReList_Product {
 	}
 
 	/**
-	 * Generate a unique SKU for a return item.
+	 * Generate a unique, readable SKU for a return item.
 	 *
-	 * @param int $parent_id Parent product or variation ID.
+	 * Default scheme: "{original SKU}-{prefix}{n}", e.g. TSHIRT-RED-R1, TSHIRT-RED-R2,
+	 * where n is the lowest number not already used by another product. Products
+	 * without a SKU of their own use their ID as the base, e.g. 123-R1.
+	 *
+	 * @param int    $parent_id Parent product or variation ID.
+	 * @param string $condition Condition key of the return item.
 	 * @return string
 	 */
-	private static function generate_sku( int $parent_id ): string {
+	private static function generate_sku( int $parent_id, string $condition ): string {
 		$parent = wc_get_product( $parent_id );
-		$base   = $parent ? $parent->get_sku() : (string) $parent_id;
+		$base   = $parent ? (string) $parent->get_sku() : '';
 		$base   = ( '' !== $base ) ? $base : (string) $parent_id;
-		return sanitize_title( 'relist-' . $base . '-' . uniqid() );
+
+		/**
+		 * Filters the prefix placed before the running number in a return item's SKU.
+		 *
+		 * For example, return 'OB' to get TSHIRT-RED-OB1 instead of TSHIRT-RED-R1.
+		 *
+		 * @since 1.0.0
+		 * @param string           $prefix The prefix. Default 'R'.
+		 * @param \WC_Product|false $parent The original product or variation.
+		 */
+		$prefix = wc_clean( (string) apply_filters( 'relist_sku_prefix', 'R', $parent ) );
+
+		$number = 1;
+		$sku    = $base . '-' . $prefix . $number;
+		while ( ! wc_product_has_unique_sku( 0, $sku ) ) {
+			++$number;
+			$sku = $base . '-' . $prefix . $number;
+			if ( $number > 9999 ) {
+				$sku = $base . '-' . $prefix . uniqid();
+				break;
+			}
+		}
+
+		/**
+		 * Filters the full SKU of a new return item.
+		 *
+		 * If the filtered SKU is empty or already used by another product, the
+		 * default SKU is kept.
+		 *
+		 * @since 1.0.0
+		 * @param string           $sku       The proposed SKU, e.g. TSHIRT-RED-R1.
+		 * @param \WC_Product|false $parent    The original product or variation.
+		 * @param string           $condition The return item's condition key, e.g. like_new.
+		 * @param int              $number    The running number used in the proposed SKU.
+		 */
+		$filtered = wc_clean( (string) apply_filters( 'relist_return_item_sku', $sku, $parent, $condition, $number ) );
+
+		if ( '' !== $filtered && $filtered !== $sku && wc_product_has_unique_sku( 0, $filtered ) ) {
+			return $filtered;
+		}
+
+		return $sku;
 	}
 
 	/**

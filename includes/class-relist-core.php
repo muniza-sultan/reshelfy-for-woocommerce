@@ -45,6 +45,7 @@ final class ReList_Core {
 	private function includes(): void {
 		require_once RELIST_PLUGIN_DIR . 'includes/class-relist-product.php';
 		require_once RELIST_PLUGIN_DIR . 'includes/class-relist-security.php';
+		require_once RELIST_PLUGIN_DIR . 'includes/class-relist-lifecycle.php';
 		require_once RELIST_PLUGIN_DIR . 'includes/class-relist-frontend.php';
 
 		if ( is_admin() ) {
@@ -59,6 +60,7 @@ final class ReList_Core {
 		// Initialise each module.
 		add_action( 'init', array( 'ReList_Product', 'init' ) );
 		add_action( 'init', array( 'ReList_Security', 'init' ) );
+		add_action( 'init', array( 'ReList_Lifecycle', 'init' ) );
 		add_action( 'init', array( 'ReList_Frontend', 'init' ) );
 
 		if ( is_admin() ) {

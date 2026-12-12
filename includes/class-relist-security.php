@@ -59,8 +59,13 @@ class ReList_Security {
 			return;
 		}
 
-		$parent_id = (int) get_post_meta( $product_id, '_return_parent_id', true );
-		$redirect  = $parent_id ? get_permalink( $parent_id ) : wc_get_page_permalink( 'shop' );
+		$parent_id    = (int) get_post_meta( $product_id, '_return_parent_id', true );
+		$container_id = $parent_id ? ReList_Product::resolve_container_id( $parent_id ) : 0;
+
+		// Send visitors to the original product, or to the shop if it's gone or unpublished.
+		$redirect = ( $container_id && 'publish' === get_post_status( $container_id ) )
+			? get_permalink( $parent_id )
+			: wc_get_page_permalink( 'shop' );
 
 		wp_safe_redirect( $redirect, 301 );
 		exit;
@@ -192,8 +197,15 @@ class ReList_Security {
 
 		$parent_id = (int) get_post_meta( $product_id, '_return_parent_id', true );
 
-		// Parent must exist and be published.
-		if ( ! $parent_id || 'publish' !== get_post_status( $parent_id ) ) {
+		// The original product (and, for a variation, its variable parent) must
+		// exist and be published. A trashed variable product leaves its variations
+		// published, so checking the variation alone isn't enough.
+		$container_id = $parent_id ? ReList_Product::resolve_container_id( $parent_id ) : 0;
+		if (
+			! $parent_id
+			|| 'publish' !== get_post_status( $parent_id )
+			|| 'publish' !== get_post_status( $container_id )
+		) {
 			wc_add_notice(
 				__( 'This item is no longer available.', 'relist-lite-for-woocommerce' ),
 				'error'

@@ -34,6 +34,8 @@ Return items work for both simple and variable products. For a variable product,
 * Works with variable products: pick the exact variation, and its attributes are copied onto the return item
 * A collapsible panel at the bottom of the product summary, so it never gets in the way
 * Stock management: an item hides itself when sold out
+* Readable SKUs based on the original product, e.g. TSHIRT-RED-R1
+* Return items follow the original product: unpublished when it's trashed, deleted when it's deleted
 * Return items are hidden from the catalog, search and REST API
 * The condition is shown in the cart, on orders and in emails
 * Theming-friendly: CSS custom properties and developer filters (see below)
@@ -60,6 +62,12 @@ Yes. Add as many as you have returned units, each with its own condition, price,
 = Can I add a return item for a specific variation? =
 Yes. On a variable product, a variation picker lets you choose exactly which variation the returned unit is.
 
+= What happens if I delete the original product? =
+Return items follow the product they belong to. Move the product to the trash and its return items are unpublished, so they can't be bought. Restore it and they come back. Delete it permanently, or delete a single variation, and its return items are deleted too. Past orders are not affected.
+
+= How are return item SKUs created? =
+Each return item gets the original product's SKU plus a running number, for example `TSHIRT-RED-R1`, `TSHIRT-RED-R2`. Products without a SKU use their ID instead, for example `123-R1`. Developers can change the `R` with the `relist_sku_prefix` filter, or build the whole SKU with `relist_return_item_sku` (see Hooks & Filters below).
+
 = Can I change the condition grades? =
 Developers can use the `relist_conditions` filter (see Hooks & Filters below).
 
@@ -75,6 +83,14 @@ Yes. All markup uses `relist-` prefixed classes, and the panel exposes CSS custo
 == Hooks & Filters ==
 
 `relist_conditions` - filters the list of condition grades. Receives an array of `key => label`.
+
+`relist_sku_prefix` - filters the letters before the running number in a return item's SKU. Default `R`. Receives the prefix and the original product.
+
+`relist_return_item_sku` - filters the full SKU of a new return item. Receives the proposed SKU, the original product, the condition key and the running number. An empty or already-used SKU is ignored.
+
+Example: SKUs like `TSHIRT-RED-OB1` for open-box stock:
+
+`add_filter( 'relist_sku_prefix', function () { return 'OB'; } );`
 
 `relist_panel_subtitle` - filters the text shown above the list of return items. Receives the default text and the product (or, for a variable product, the selected variation).
 
