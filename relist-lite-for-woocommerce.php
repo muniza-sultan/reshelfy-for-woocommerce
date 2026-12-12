@@ -24,6 +24,14 @@ defined( 'ABSPATH' ) || exit;
  * WooCommerce) is already loaded, since both share the same class names.
  */
 if ( defined( 'RELIST_VERSION' ) ) {
+	add_action(
+		'admin_notices',
+		function () {
+			echo '<div class="notice notice-warning"><p>' .
+			esc_html__( 'ReList Lite for WooCommerce is not running because another version of ReList is active. Deactivate the other ReList plugin to use ReList Lite.', 'relist-lite-for-woocommerce' ) .
+			'</p></div>';
+		}
+	);
 	return;
 }
 

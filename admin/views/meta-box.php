@@ -27,6 +27,7 @@ defined( 'ABSPATH' ) || exit;
 						<?php if ( $is_variable ) : ?>
 							<th><?php esc_html_e( 'Applies to', 'relist-lite-for-woocommerce' ); ?></th>
 						<?php endif; ?>
+						<th><?php esc_html_e( 'SKU', 'relist-lite-for-woocommerce' ); ?></th>
 						<th><?php esc_html_e( 'Condition', 'relist-lite-for-woocommerce' ); ?></th>
 						<th><?php esc_html_e( 'Note', 'relist-lite-for-woocommerce' ); ?></th>
 						<th><?php esc_html_e( 'Price', 'relist-lite-for-woocommerce' ); ?></th>
@@ -46,6 +47,7 @@ defined( 'ABSPATH' ) || exit;
 							<?php if ( $is_variable ) : ?>
 								<td><?php echo esc_html( $applies_to ); ?></td>
 							<?php endif; ?>
+							<td><code><?php echo esc_html( $item->get_sku() ? $item->get_sku() : '–' ); ?></code></td>
 							<td>
 								<span class="relist-condition-badge relist-condition--<?php echo esc_attr( $condition ); ?>">
 									<?php echo esc_html( ReList_Product::get_condition_label( $condition ) ); ?>
