@@ -85,7 +85,7 @@ Yes. All markup uses `relist-` prefixed classes, and the panel exposes CSS custo
 
 == Hooks & Filters ==
 
-`relist_conditions` - filters the list of condition grades. Receives an array of `key => label`.
+`relist_conditions` - filters the list of condition grades. Receives an array of `key => label`. Removing a condition only stops it being offered for new return items: existing items keep it, and its label, until you edit them.
 
 `relist_sku_prefix` - filters the letters before the running number in a return item's SKU. Default `R`. Receives the prefix and the original product.
 

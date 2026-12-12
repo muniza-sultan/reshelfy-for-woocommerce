@@ -18,10 +18,46 @@
 	}
 
 	/**
+	 * Remove the temporary option added for an item whose condition is no
+	 * longer offered (see setConditionForEdit()).
+	 */
+	function removeRetiredConditionOption() {
+		$( '#relist-condition option.relist-retired-option' ).remove();
+	}
+
+	/**
+	 * Select an item's condition in the edit form. If that condition is no
+	 * longer offered (removed with the relist_conditions filter), add it as a
+	 * temporary option so the item can be edited without being re-graded. It
+	 * is removed again when the form is reset, so it's never offered for new items.
+	 *
+	 * @param {string} condition Condition key.
+	 * @param {string} label     Condition label.
+	 */
+	function setConditionForEdit( condition, label ) {
+		const $select = $( '#relist-condition' );
+
+		removeRetiredConditionOption();
+
+		if ( condition && ! $select.find( 'option' ).filter( function () {
+			return this.value === condition;
+		} ).length ) {
+			$( '<option>', {
+				value: condition,
+				'class': 'relist-retired-option',
+				text: relistAdmin.i18n.retiredCondition.replace( '%s', label || condition ),
+			} ).appendTo( $select );
+		}
+
+		$select.val( condition );
+	}
+
+	/**
 	 * Reset the form to "Add" mode.
 	 */
 	function resetForm() {
 		$returnIdInput.val( '' );
+		removeRetiredConditionOption();
 		$( '#relist-condition' ).val( '' );
 		$( '#relist-condition-note' ).val( '' );
 		$( '#relist-price' ).val( '' );
@@ -75,7 +111,7 @@
 		const $btn = $( this );
 
 		$returnIdInput.val( $btn.data( 'id' ) );
-		$( '#relist-condition' ).val( $btn.data( 'condition' ) );
+		setConditionForEdit( String( $btn.data( 'condition' ) || '' ), String( $btn.data( 'condition-label' ) || '' ) );
 		$( '#relist-condition-note' ).val( $btn.data( 'note' ) );
 		$( '#relist-price' ).val( $btn.data( 'price' ) );
 		$( '#relist-quantity' ).val( $btn.data( 'qty' ) );

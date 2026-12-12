@@ -281,6 +281,8 @@ class ReList_Admin {
 					'saved'                => __( 'Saved!', 'relist-lite-for-woocommerce' ),
 					'error'                => __( 'Something went wrong. Please try again.', 'relist-lite-for-woocommerce' ),
 					'selectCondition'      => __( 'Please select a condition.', 'relist-lite-for-woocommerce' ),
+					/* translators: %s: condition label, e.g. "Acceptable" */
+					'retiredCondition'     => __( '%s (no longer offered)', 'relist-lite-for-woocommerce' ),
 					'invalidPrice'         => __( 'Please enter a valid price.', 'relist-lite-for-woocommerce' ),
 					'selectVariation'      => __( 'Please select which variation this return item is for.', 'relist-lite-for-woocommerce' ),
 					'originalPricePrefix'  => __( 'Original price:', 'relist-lite-for-woocommerce' ),

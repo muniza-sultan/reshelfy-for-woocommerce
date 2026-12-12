@@ -31,27 +31,54 @@ class ReList_Product {
 	}
 
 	/**
-	 * The fixed condition grades available in ReList Lite.
+	 * The built-in condition grades.
 	 *
 	 * @return array<string, string> Condition key => label.
 	 */
-	public static function get_saved_conditions(): array {
-		$conditions = array(
+	public static function default_conditions(): array {
+		return array(
 			'like_new'   => __( 'Like New', 'relist-lite-for-woocommerce' ),
 			'very_good'  => __( 'Very Good', 'relist-lite-for-woocommerce' ),
 			'good'       => __( 'Good', 'relist-lite-for-woocommerce' ),
 			'acceptable' => __( 'Acceptable', 'relist-lite-for-woocommerce' ),
 		);
+	}
+
+	/**
+	 * The condition grades admins can currently pick for new return items.
+	 *
+	 * @return array<string, string> Condition key => label.
+	 */
+	public static function get_saved_conditions(): array {
+		$defaults = self::default_conditions();
 
 		/**
 		 * Filters the condition grades admins can pick from.
 		 *
+		 * Removing a condition only stops it being offered for new return items:
+		 * existing items keep it, and still show its label, until they are edited.
+		 *
 		 * @since 1.0.0
 		 * @param array<string, string> $conditions Condition key => label.
 		 */
-		$filtered = apply_filters( 'relist_conditions', $conditions );
+		$filtered = apply_filters( 'relist_conditions', $defaults );
 
-		return ( is_array( $filtered ) && ! empty( $filtered ) ) ? $filtered : $conditions;
+		if ( ! is_array( $filtered ) ) {
+			return $defaults;
+		}
+
+		// Keep only usable entries: a non-empty key and a non-empty text label.
+		$conditions = array();
+		foreach ( $filtered as $key => $label ) {
+			$key   = sanitize_key( (string) $key );
+			$label = is_scalar( $label ) ? sanitize_text_field( (string) $label ) : '';
+			if ( '' === $key || '' === $label ) {
+				continue;
+			}
+			$conditions[ $key ] = $label;
+		}
+
+		return ! empty( $conditions ) ? $conditions : $defaults;
 	}
 
 	/**
@@ -557,6 +584,19 @@ class ReList_Product {
 	 * @return string
 	 */
 	public static function get_condition_label( string $condition_key ): string {
-		return self::$conditions[ $condition_key ] ?? ucfirst( str_replace( '_', ' ', $condition_key ) );
+		// 1. A condition currently offered.
+		if ( isset( self::$conditions[ $condition_key ] ) ) {
+			return self::$conditions[ $condition_key ];
+		}
+
+		// 2. A built-in condition that a filter has since removed: keep its
+		// translated label, so existing items don't change wording.
+		$defaults = self::default_conditions();
+		if ( isset( $defaults[ $condition_key ] ) ) {
+			return $defaults[ $condition_key ];
+		}
+
+		// 3. A custom condition nobody offers any more: best effort from its key.
+		return ucfirst( str_replace( array( '_', '-' ), ' ', $condition_key ) );
 	}
 }

@@ -60,6 +60,7 @@ defined( 'ABSPATH' ) || exit;
 								<button type="button" class="button relist-edit-item"
 									data-id="<?php echo esc_attr( $item->get_id() ); ?>"
 									data-condition="<?php echo esc_attr( $condition ); ?>"
+									data-condition-label="<?php echo esc_attr( ReList_Product::get_condition_label( $condition ) ); ?>"
 									data-note="<?php echo esc_attr( $condition_note ); ?>"
 									data-price="<?php echo esc_attr( $item->get_price() ); ?>"
 									data-qty="<?php echo esc_attr( $item->get_stock_quantity() ); ?>">
