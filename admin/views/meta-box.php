@@ -47,7 +47,7 @@ defined( 'ABSPATH' ) || exit;
 							<?php if ( $is_variable ) : ?>
 								<td><?php echo esc_html( $applies_to ); ?></td>
 							<?php endif; ?>
-							<td><code><?php echo esc_html( $item->get_sku() ? $item->get_sku() : '–' ); ?></code></td>
+							<td><code><?php echo esc_html( $item->get_sku() ? $item->get_sku() : '-' ); ?></code></td>
 							<td>
 								<span class="reshelfy-condition-badge reshelfy-condition--<?php echo esc_attr( $condition ); ?>">
 									<?php echo esc_html( Reshelfy_Product::get_condition_label( $condition ) ); ?>

@@ -1,4 +1,4 @@
-=== Reshelfy – Sell Returned Items for WooCommerce ===
+=== Reshelfy - Sell Returned Items for WooCommerce ===
 Contributors:      munizasultan
 Tags:              woocommerce, returns, open box, used products, refurbished
 Requires at least: 6.5

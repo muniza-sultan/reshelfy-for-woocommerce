@@ -1,4 +1,4 @@
-# Reshelfy – Sell Returned Items for WooCommerce
+# Reshelfy - Sell Returned Items for WooCommerce
 
 Turn returned products into new sales. List open-box and used items directly on the original WooCommerce product page, behind a collapsible "More buying options" panel.
 
