@@ -12,7 +12,7 @@
 #
 set -euo pipefail
 
-SLUG="relist-lite-for-woocommerce"
+SLUG="reshelfy-for-woocommerce"
 MAIN_FILE="$SLUG.php"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -46,10 +46,10 @@ fail() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 # --- 1. Version check -------------------------------------------------------
 step "Checking version numbers"
 HEADER_VERSION="$(grep -m1 -E '^[[:space:]/*#@]*Version:' "$MAIN_FILE" | sed -E 's/.*Version:[[:space:]]*//' | tr -d '\r[:space:]')"
-CONST_VERSION="$(grep -m1 "define( 'RELIST_VERSION'" "$MAIN_FILE" | sed -E "s/.*'RELIST_VERSION', '([^']+)'.*/\1/" | tr -d '\r')"
+CONST_VERSION="$(grep -m1 "define( 'RESHELFY_VERSION'" "$MAIN_FILE" | sed -E "s/.*'RESHELFY_VERSION', '([^']+)'.*/\1/" | tr -d '\r')"
 STABLE_TAG="$(grep -m1 -E '^Stable tag:' readme.txt | sed -E 's/Stable tag:[[:space:]]*//' | tr -d '\r[:space:]')"
 
-echo "Plugin header: $HEADER_VERSION | RELIST_VERSION: $CONST_VERSION | readme Stable tag: $STABLE_TAG"
+echo "Plugin header: $HEADER_VERSION | RESHELFY_VERSION: $CONST_VERSION | readme Stable tag: $STABLE_TAG"
 [ -n "$HEADER_VERSION" ] || fail "No Version: header found in $MAIN_FILE"
 if [ "$HEADER_VERSION" != "$CONST_VERSION" ] || [ "$HEADER_VERSION" != "$STABLE_TAG" ]; then
 	fail "Version numbers don't match. Update all three before deploying."

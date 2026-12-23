@@ -1,24 +1,24 @@
-/* ReList Lite for WooCommerce - Frontend Styles */
+/* Reshelfy - Frontend Styles */
 
 /*
  * Theming hooks: override any of these custom properties from your own
- * stylesheet (targeting .relist-panel, or a more specific selector such as
- * body.postid-123 .relist-panel) to reskin the panel without needing to
+ * stylesheet (targeting .reshelfy-panel, or a more specific selector such as
+ * body.postid-123 .reshelfy-panel) to reskin the panel without needing to
  * override the rules below individually. Defaults are the plugin's own look.
  */
-.relist-panel {
-	--relist-accent: #2271b1;
-	--relist-accent-hover: #135e96;
-	--relist-radius: 6px;
-	--relist-item-radius: 4px;
-	--relist-border-color: #e0e0e0;
-	--relist-item-border-color: #e8e8e8;
-	--relist-bg: #fafafa;
-	--relist-item-bg: #fff;
-	--relist-text-muted: #666;
-	--relist-price-color: #111;
-	--relist-badge-bg: #eceff1;
-	--relist-badge-color: #37474f;
+.reshelfy-panel {
+	--reshelfy-accent: #2271b1;
+	--reshelfy-accent-hover: #135e96;
+	--reshelfy-radius: 6px;
+	--reshelfy-item-radius: 4px;
+	--reshelfy-border-color: #e0e0e0;
+	--reshelfy-item-border-color: #e8e8e8;
+	--reshelfy-bg: #fafafa;
+	--reshelfy-item-bg: #fff;
+	--reshelfy-text-muted: #666;
+	--reshelfy-price-color: #111;
+	--reshelfy-badge-bg: #eceff1;
+	--reshelfy-badge-color: #37474f;
 
 	display: block;
 	/* Always take a full-width line of its own, also in themes (e.g. Astra)
@@ -28,7 +28,7 @@
 	margin: 12px 0;
 }
 
-.relist-panel__toggle {
+.reshelfy-panel__toggle {
 	/* Many themes apply their own reset/skin to bare <button> elements
 	 * (background, padding, border-radius, box-shadow, uppercase text...).
 	 * This toggle is deliberately a plain unstyled link, not a themed
@@ -43,7 +43,7 @@
 	background: none !important;
 	background-color: transparent !important;
 	box-shadow: none !important;
-	color: var( --relist-accent ) !important;
+	color: var( --reshelfy-accent ) !important;
 	font-size: 14px;
 	font-weight: 600;
 	line-height: normal;
@@ -53,108 +53,108 @@
 	cursor: pointer;
 }
 
-.relist-panel__toggle:hover,
-.relist-panel__toggle:focus,
-.relist-panel__toggle:active {
+.reshelfy-panel__toggle:hover,
+.reshelfy-panel__toggle:focus,
+.reshelfy-panel__toggle:active {
 	background: none !important;
 	background-color: transparent !important;
 	box-shadow: none !important;
 	border: none !important;
-	color: var( --relist-accent-hover ) !important;
+	color: var( --reshelfy-accent-hover ) !important;
 	outline: none;
 }
 
-.relist-panel__content {
+.reshelfy-panel__content {
 	margin-top: 16px;
 	padding: 20px;
-	border: 1px solid var( --relist-border-color );
-	border-radius: var( --relist-radius );
-	background: var( --relist-bg );
+	border: 1px solid var( --reshelfy-border-color );
+	border-radius: var( --reshelfy-radius );
+	background: var( --reshelfy-bg );
 }
 
-.relist-panel__subtitle {
+.reshelfy-panel__subtitle {
 	margin: 0 0 16px;
 	font-size: 13px;
-	color: var( --relist-text-muted );
+	color: var( --reshelfy-text-muted );
 }
 
-.relist-panel__items {
+.reshelfy-panel__items {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 }
 
 /* Individual return item */
-.relist-item {
+.reshelfy-item {
 	padding: 14px 16px;
-	background: var( --relist-item-bg );
-	border: 1px solid var( --relist-item-border-color );
-	border-radius: var( --relist-item-radius );
+	background: var( --reshelfy-item-bg );
+	border: 1px solid var( --reshelfy-item-border-color );
+	border-radius: var( --reshelfy-item-radius );
 }
 
-.relist-item__condition {
+.reshelfy-item__condition {
 	margin-bottom: 6px;
 }
 
-.relist-item__note {
+.reshelfy-item__note {
 	margin: 0 0 10px;
 	font-size: 13px;
 	color: #555;
 	line-height: 1.5;
 }
 
-.relist-item__footer {
+.reshelfy-item__footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
 }
 
-.relist-item__price {
+.reshelfy-item__price {
 	font-size: 18px;
 	font-weight: 700;
-	color: var( --relist-price-color );
+	color: var( --reshelfy-price-color );
 }
 
-.relist-item__price .woocommerce-Price-amount {
+.reshelfy-item__price .woocommerce-Price-amount {
 	font-size: inherit;
 }
 
-.relist-add-to-cart {
+.reshelfy-add-to-cart {
 	white-space: nowrap;
 }
 
-.relist-out-of-stock {
+.reshelfy-out-of-stock {
 	font-size: 13px;
 	color: #999;
 }
 
 /* Condition badges */
-.relist-condition-badge {
+.reshelfy-condition-badge {
 	display: inline-block;
 	padding: 2px 10px;
 	border-radius: 12px;
 	font-size: 12px;
 	font-weight: 600;
-	/* Neutral default so custom conditions (added via WooCommerce -> Settings -> ReList) */
+	/* Neutral default so custom conditions (added via WooCommerce -> Settings -> Reshelfy) */
 	/* still look intentional even without a dedicated color rule below. */
-	background: var( --relist-badge-bg );
-	color: var( --relist-badge-color );
+	background: var( --reshelfy-badge-bg );
+	color: var( --reshelfy-badge-color );
 }
 
-.relist-condition--like_new   { background: #e8f5e9; color: #1b5e20; }
-.relist-condition--very_good  { background: #e3f2fd; color: #0d47a1; }
-.relist-condition--good       { background: #fff8e1; color: #e65100; }
-.relist-condition--acceptable { background: #fce4ec; color: #880e4f; }
+.reshelfy-condition--like_new   { background: #e8f5e9; color: #1b5e20; }
+.reshelfy-condition--very_good  { background: #e3f2fd; color: #0d47a1; }
+.reshelfy-condition--good       { background: #fff8e1; color: #e65100; }
+.reshelfy-condition--acceptable { background: #fce4ec; color: #880e4f; }
 
 /* Responsive */
 @media ( max-width: 480px ) {
-	.relist-item__footer {
+	.reshelfy-item__footer {
 		flex-direction: column;
 		align-items: flex-start;
 	}
 
-	.relist-add-to-cart {
+	.reshelfy-add-to-cart {
 		width: 100%;
 		text-align: center;
 	}

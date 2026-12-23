@@ -1,17 +1,17 @@
-/* ReList Lite for WooCommerce - Admin JS */
-/* global relistAdmin, jQuery */
+/* Reshelfy - Admin JS */
+/* global reshelfyAdmin, jQuery */
 
 ( function ( $ ) {
 	'use strict';
 
-	const $form           = $( '#relist-form' );
-	const $saveBtn        = $( '#relist-save-btn' );
-	const $cancelBtn      = $( '#relist-cancel-btn' );
-	const $formTitle      = $( '#relist-form-title' );
-	const $feedback       = $( '#relist-feedback' );
-	const $returnIdInput  = $( '#relist-return-item-id' );
-	const $variationSelect = $( '#relist-variation-id' );
-	const $originalPrice  = $( '#relist-original-price' );
+	const $form           = $( '#reshelfy-form' );
+	const $saveBtn        = $( '#reshelfy-save-btn' );
+	const $cancelBtn      = $( '#reshelfy-cancel-btn' );
+	const $formTitle      = $( '#reshelfy-form-title' );
+	const $feedback       = $( '#reshelfy-feedback' );
+	const $returnIdInput  = $( '#reshelfy-return-item-id' );
+	const $variationSelect = $( '#reshelfy-variation-id' );
+	const $originalPrice  = $( '#reshelfy-original-price' );
 
 	if ( $variationSelect.length && $.fn.selectWoo ) {
 		$variationSelect.selectWoo( { width: '100%' } );
@@ -22,12 +22,12 @@
 	 * longer offered (see setConditionForEdit()).
 	 */
 	function removeRetiredConditionOption() {
-		$( '#relist-condition option.relist-retired-option' ).remove();
+		$( '#reshelfy-condition option.reshelfy-retired-option' ).remove();
 	}
 
 	/**
 	 * Select an item's condition in the edit form. If that condition is no
-	 * longer offered (removed with the relist_conditions filter), add it as a
+	 * longer offered (removed with the reshelfy_conditions filter), add it as a
 	 * temporary option so the item can be edited without being re-graded. It
 	 * is removed again when the form is reset, so it's never offered for new items.
 	 *
@@ -35,7 +35,7 @@
 	 * @param {string} label     Condition label.
 	 */
 	function setConditionForEdit( condition, label ) {
-		const $select = $( '#relist-condition' );
+		const $select = $( '#reshelfy-condition' );
 
 		removeRetiredConditionOption();
 
@@ -44,8 +44,8 @@
 		} ).length ) {
 			$( '<option>', {
 				value: condition,
-				'class': 'relist-retired-option',
-				text: relistAdmin.i18n.retiredCondition.replace( '%s', label || condition ),
+				'class': 'reshelfy-retired-option',
+				text: reshelfyAdmin.i18n.retiredCondition.replace( '%s', label || condition ),
 			} ).appendTo( $select );
 		}
 
@@ -58,10 +58,10 @@
 	function resetForm() {
 		$returnIdInput.val( '' );
 		removeRetiredConditionOption();
-		$( '#relist-condition' ).val( '' );
-		$( '#relist-condition-note' ).val( '' );
-		$( '#relist-price' ).val( '' );
-		$( '#relist-quantity' ).val( 1 );
+		$( '#reshelfy-condition' ).val( '' );
+		$( '#reshelfy-condition-note' ).val( '' );
+		$( '#reshelfy-price' ).val( '' );
+		$( '#reshelfy-quantity' ).val( 1 );
 
 		if ( $variationSelect.length ) {
 			$variationSelect.val( '' ).prop( 'disabled', false );
@@ -70,8 +70,8 @@
 			}
 		}
 
-		$formTitle.text( relistAdmin.i18n.addTitle );
-		$saveBtn.text( relistAdmin.i18n.addButton );
+		$formTitle.text( reshelfyAdmin.i18n.addTitle );
+		$saveBtn.text( reshelfyAdmin.i18n.addButton );
 		$cancelBtn.hide();
 		clearFeedback();
 	}
@@ -85,11 +85,11 @@
 	function showFeedback( message, isError ) {
 		$feedback
 			.text( message )
-			.toggleClass( 'relist-feedback--error', !! isError );
+			.toggleClass( 'reshelfy-feedback--error', !! isError );
 	}
 
 	function clearFeedback() {
-		$feedback.text( '' ).removeClass( 'relist-feedback--error' );
+		$feedback.text( '' ).removeClass( 'reshelfy-feedback--error' );
 	}
 
 	/**
@@ -107,21 +107,21 @@
 	 * created, so the variation picker (if present) is just disabled here
 	 * rather than pointed at the item's variation.
 	 */
-	$( document ).on( 'click', '.relist-edit-item', function () {
+	$( document ).on( 'click', '.reshelfy-edit-item', function () {
 		const $btn = $( this );
 
 		$returnIdInput.val( $btn.data( 'id' ) );
 		setConditionForEdit( String( $btn.data( 'condition' ) || '' ), String( $btn.data( 'condition-label' ) || '' ) );
-		$( '#relist-condition-note' ).val( $btn.data( 'note' ) );
-		$( '#relist-price' ).val( $btn.data( 'price' ) );
-		$( '#relist-quantity' ).val( $btn.data( 'qty' ) );
+		$( '#reshelfy-condition-note' ).val( $btn.data( 'note' ) );
+		$( '#reshelfy-price' ).val( $btn.data( 'price' ) );
+		$( '#reshelfy-quantity' ).val( $btn.data( 'qty' ) );
 
 		if ( $variationSelect.length ) {
 			$variationSelect.prop( 'disabled', true );
 		}
 
-		$formTitle.text( relistAdmin.i18n.editTitle );
-		$saveBtn.text( relistAdmin.i18n.saveChanges );
+		$formTitle.text( reshelfyAdmin.i18n.editTitle );
+		$saveBtn.text( reshelfyAdmin.i18n.saveChanges );
 		$cancelBtn.show();
 
 		$( 'html, body' ).animate(
@@ -140,10 +140,10 @@
 	 */
 	if ( $variationSelect.length ) {
 		$variationSelect.on( 'change', function () {
-			const priceHtml = relistAdmin.variationPrices[ $( this ).val() ];
+			const priceHtml = reshelfyAdmin.variationPrices[ $( this ).val() ];
 
 			if ( priceHtml ) {
-				$originalPrice.html( relistAdmin.i18n.originalPricePrefix + ' ' + priceHtml );
+				$originalPrice.html( reshelfyAdmin.i18n.originalPricePrefix + ' ' + priceHtml );
 			}
 		} );
 	}
@@ -151,30 +151,30 @@
 	/**
 	 * Handle "Delete" button click.
 	 */
-	$( document ).on( 'click', '.relist-delete-item', function () {
-		if ( ! window.confirm( relistAdmin.i18n.confirmDelete ) ) {
+	$( document ).on( 'click', '.reshelfy-delete-item', function () {
+		if ( ! window.confirm( reshelfyAdmin.i18n.confirmDelete ) ) {
 			return;
 		}
 
 		const returnItemId = $( this ).data( 'id' );
 
-		$.post( relistAdmin.ajaxUrl, {
-			action:         'relist_delete_return_item',
-			nonce:          relistAdmin.nonce,
+		$.post( reshelfyAdmin.ajaxUrl, {
+			action:         'reshelfy_delete_return_item',
+			nonce:          reshelfyAdmin.nonce,
 			return_item_id: returnItemId,
 		} )
 		.done( function ( response ) {
 			if ( response.success ) {
 				reloadPage();
 			} else {
-				alert( response.data.message || relistAdmin.i18n.error );
+				alert( response.data.message || reshelfyAdmin.i18n.error );
 			}
 		} )
 		.fail( function ( jqXHR ) {
 			// wp_send_json_error() sends a non-2xx status, so jQuery treats it as a
 			// failure and never reaches .done() above -- the actual error message is
 			// still in the response body, just needs pulling out of it here instead.
-			alert( ( jqXHR.responseJSON && jqXHR.responseJSON.data && jqXHR.responseJSON.data.message ) || relistAdmin.i18n.error );
+			alert( ( jqXHR.responseJSON && jqXHR.responseJSON.data && jqXHR.responseJSON.data.message ) || reshelfyAdmin.i18n.error );
 		} );
 	} );
 
@@ -182,57 +182,57 @@
 	 * Handle "Save / Add return item" button click.
 	 */
 	$saveBtn.on( 'click', function () {
-		const condition = $( '#relist-condition' ).val();
-		const price     = $( '#relist-price' ).val();
+		const condition = $( '#reshelfy-condition' ).val();
+		const price     = $( '#reshelfy-price' ).val();
 		const isNew     = ! $returnIdInput.val();
 
 		if ( isNew && $variationSelect.length && ! $variationSelect.val() ) {
-			showFeedback( relistAdmin.i18n.selectVariation, true );
+			showFeedback( reshelfyAdmin.i18n.selectVariation, true );
 			return;
 		}
 
 		if ( ! condition ) {
-			showFeedback( relistAdmin.i18n.selectCondition, true );
+			showFeedback( reshelfyAdmin.i18n.selectCondition, true );
 			return;
 		}
 
 		if ( ! price || parseFloat( price ) <= 0 ) {
-			showFeedback( relistAdmin.i18n.invalidPrice, true );
+			showFeedback( reshelfyAdmin.i18n.invalidPrice, true );
 			return;
 		}
 
 		const originalPrice = ( $variationSelect.length && $variationSelect.val() )
-			? relistAdmin.variationPriceValues[ $variationSelect.val() ]
-			: relistAdmin.originalPriceValue;
+			? reshelfyAdmin.variationPriceValues[ $variationSelect.val() ]
+			: reshelfyAdmin.originalPriceValue;
 
 		if ( 'number' === typeof originalPrice && parseFloat( price ) > originalPrice ) {
-			showFeedback( relistAdmin.i18n.priceExceedsOriginal, true );
+			showFeedback( reshelfyAdmin.i18n.priceExceedsOriginal, true );
 			return;
 		}
 
 		clearFeedback();
-		$saveBtn.text( relistAdmin.i18n.saving ).prop( 'disabled', true );
+		$saveBtn.text( reshelfyAdmin.i18n.saving ).prop( 'disabled', true );
 
 		const parentId = ( isNew && $variationSelect.length && $variationSelect.val() )
 			? $variationSelect.val()
-			: relistAdmin.productId;
+			: reshelfyAdmin.productId;
 
-		$.post( relistAdmin.ajaxUrl, {
-			action:         'relist_save_return_item',
-			nonce:          relistAdmin.nonce,
+		$.post( reshelfyAdmin.ajaxUrl, {
+			action:         'reshelfy_save_return_item',
+			nonce:          reshelfyAdmin.nonce,
 			parent_id:      parentId,
 			return_item_id: $returnIdInput.val(),
 			condition:      condition,
-			condition_note: $( '#relist-condition-note' ).val(),
+			condition_note: $( '#reshelfy-condition-note' ).val(),
 			price:          price,
-			quantity:       $( '#relist-quantity' ).val() || 1,
+			quantity:       $( '#reshelfy-quantity' ).val() || 1,
 		} )
 		.done( function ( response ) {
 			if ( response.success ) {
-				showFeedback( relistAdmin.i18n.saved, false );
+				showFeedback( reshelfyAdmin.i18n.saved, false );
 				setTimeout( reloadPage, 600 );
 			} else {
-				showFeedback( response.data.message || relistAdmin.i18n.error, true );
+				showFeedback( response.data.message || reshelfyAdmin.i18n.error, true );
 				$saveBtn.prop( 'disabled', false );
 				resetForm();
 			}
@@ -241,7 +241,7 @@
 			// wp_send_json_error() sends a non-2xx status, so jQuery treats it as a
 			// failure and never reaches .done() above -- the actual error message is
 			// still in the response body, just needs pulling out of it here instead.
-			const message = ( jqXHR.responseJSON && jqXHR.responseJSON.data && jqXHR.responseJSON.data.message ) || relistAdmin.i18n.error;
+			const message = ( jqXHR.responseJSON && jqXHR.responseJSON.data && jqXHR.responseJSON.data.message ) || reshelfyAdmin.i18n.error;
 			showFeedback( message, true );
 			$saveBtn.prop( 'disabled', false );
 		} );

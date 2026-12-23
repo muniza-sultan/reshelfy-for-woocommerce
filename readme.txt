@@ -1,4 +1,4 @@
-=== ReList Lite for WooCommerce ===
+=== Reshelfy – Sell Returned Items for WooCommerce ===
 Contributors:      munizasultan
 Tags:              woocommerce, returns, open box, used products, refurbished
 Requires at least: 6.5
@@ -12,7 +12,7 @@ Turn returned products into new sales. List open-box and used items directly on 
 
 == Description ==
 
-**ReList Lite for WooCommerce** lets store admins record returned or open-box units with a condition grade, price and note, then sell them from the original product page at a discount.
+**Reshelfy** lets store admins record returned or open-box units with a condition grade, price and note, then sell them from the original product page at a discount.
 
 There are no separate pages and no duplicate products in your catalog. Customers see a small "More buying options" link under the product summary and click it to see the available return items.
 
@@ -21,7 +21,7 @@ Return items work for both simple and variable products. For a variable product,
 = How it works =
 
 1. Open any product in your WooCommerce admin.
-2. In the **ReList - Return Items** box, add a returned unit with its condition, price and note. For a variable product, pick which variation the unit is.
+2. In the **Reshelfy - Return Items** box, add a returned unit with its condition, price and note. For a variable product, pick which variation the unit is.
 3. The return item appears on the product page behind a "More buying options" toggle.
 4. Customers add it to the cart and check out as usual.
 5. When its stock reaches zero, the item drops out of the panel automatically.
@@ -42,11 +42,13 @@ Return items work for both simple and variable products. For a variable product,
 * Translation-ready
 * Clean uninstall: removes all plugin data when deleted
 
+Reshelfy is an independent plugin. It is not affiliated with, or endorsed by, WooCommerce or Automattic.
+
 == Installation ==
 
 1. Install and activate WooCommerce 8.0 or higher.
-2. In WordPress, go to **Plugins > Add New**, search for "ReList Lite", then install and activate it. Or upload the plugin folder to `/wp-content/plugins/` and activate it from the **Plugins** screen.
-3. Open any product and use the **ReList - Return Items** box to add your first return item.
+2. In WordPress, go to **Plugins > Add New**, search for "Reshelfy", then install and activate it. Or upload the plugin folder to `/wp-content/plugins/` and activate it from the **Plugins** screen.
+3. Open any product and use the **Reshelfy - Return Items** box to add your first return item.
 
 == Frequently Asked Questions ==
 
@@ -66,52 +68,52 @@ Yes. On a variable product, a variation picker lets you choose exactly which var
 Return items follow the product they belong to. Move the product to the trash and its return items are unpublished, so they can't be bought. Restore it and they come back. Delete it permanently, or delete a single variation, and its return items are deleted too. Past orders are not affected.
 
 = How are return item SKUs created? =
-Each return item gets the original product's SKU plus a running number, for example `TSHIRT-RED-R1`, `TSHIRT-RED-R2`. Products without a SKU use their ID instead, for example `123-R1`. Developers can change the `R` with the `relist_sku_prefix` filter, or build the whole SKU with `relist_return_item_sku` (see Hooks & Filters below).
+Each return item gets the original product's SKU plus a running number, for example `TSHIRT-RED-R1`, `TSHIRT-RED-R2`. Products without a SKU use their ID instead, for example `123-R1`. Developers can change the `R` with the `reshelfy_sku_prefix` filter, or build the whole SKU with `reshelfy_return_item_sku` (see Hooks & Filters below).
 
 = Can I change the condition grades? =
-Developers can use the `relist_conditions` filter (see Hooks & Filters below).
+Developers can use the `reshelfy_conditions` filter (see Hooks & Filters below).
 
 = Can a return item's price be higher than the original product? =
 No. This is checked in the admin form and again on the server.
 
 = Will it work with my theme? =
-ReList Lite hooks into the standard `woocommerce_single_product_summary` action, so it works with any theme that uses WooCommerce's default product page. Page builders that replace the product page template entirely, and the fully block-based product template, may skip that hook.
+Reshelfy hooks into the standard `woocommerce_single_product_summary` action, so it works with any theme that uses WooCommerce's default product page. Page builders that replace the product page template entirely, and the fully block-based product template, may skip that hook.
 
 = Can I change the "More buying options" text? =
-Yes, with the `relist_panel_label` filter (see Hooks & Filters below). Translation plugins such as Loco Translate can also change it without code.
+Yes, with the `reshelfy_panel_label` filter (see Hooks & Filters below). Translation plugins such as Loco Translate can also change it without code.
 
 = Can I restyle the panel? =
-Yes. All markup uses `relist-` prefixed classes, and the panel exposes CSS custom properties for quick reskinning. See Hooks & Filters below.
+Yes. All markup uses `reshelfy-` prefixed classes, and the panel exposes CSS custom properties for quick reskinning. See Hooks & Filters below.
 
 == Hooks & Filters ==
 
-`relist_conditions` - filters the list of condition grades. Receives an array of `key => label`. Removing a condition only stops it being offered for new return items: existing items keep it, and its label, until you edit them.
+`reshelfy_conditions` - filters the list of condition grades. Receives an array of `key => label`. Removing a condition only stops it being offered for new return items: existing items keep it, and its label, until you edit them.
 
-`relist_sku_prefix` - filters the letters before the running number in a return item's SKU. Default `R`. Receives the prefix and the original product.
+`reshelfy_sku_prefix` - filters the letters before the running number in a return item's SKU. Default `R`. Receives the prefix and the original product.
 
-`relist_return_item_sku` - filters the full SKU of a new return item. Receives the proposed SKU, the original product, the condition key and the running number. An empty or already-used SKU is ignored.
+`reshelfy_return_item_sku` - filters the full SKU of a new return item. Receives the proposed SKU, the original product, the condition key and the running number. An empty or already-used SKU is ignored.
 
 Example: SKUs like `TSHIRT-RED-OB1` for open-box stock:
 
-`add_filter( 'relist_sku_prefix', function () { return 'OB'; } );`
+`add_filter( 'reshelfy_sku_prefix', function () { return 'OB'; } );`
 
-`relist_panel_label` - filters the text on the toggle that opens the panel. Default "More buying options". Receives the label and the product (or, for a variable product, the selected variation).
+`reshelfy_panel_label` - filters the text on the toggle that opens the panel. Default "More buying options". Receives the label and the product (or, for a variable product, the selected variation).
 
-Example: `add_filter( 'relist_panel_label', function () { return 'Open-box deals'; } );`
+Example: `add_filter( 'reshelfy_panel_label', function () { return 'Open-box deals'; } );`
 
-`relist_panel_subtitle` - filters the text shown above the list of return items. Receives the default text and the product (or, for a variable product, the selected variation).
+`reshelfy_panel_subtitle` - filters the text shown above the list of return items. Receives the default text and the product (or, for a variable product, the selected variation).
 
-`relist_load_frontend_styles` - return `false` to stop the plugin's stylesheet from loading. The panel's JavaScript still loads, since the toggle needs it.
+`reshelfy_load_frontend_styles` - return `false` to stop the plugin's stylesheet from loading. The panel's JavaScript still loads, since the toggle needs it.
 
-CSS custom properties, declared on `.relist-panel`: `--relist-accent`, `--relist-accent-hover`, `--relist-radius`, `--relist-item-radius`, `--relist-border-color`, `--relist-item-border-color`, `--relist-bg`, `--relist-item-bg`, `--relist-text-muted`, `--relist-price-color`, `--relist-badge-bg`, `--relist-badge-color`.
+CSS custom properties, declared on `.reshelfy-panel`: `--reshelfy-accent`, `--reshelfy-accent-hover`, `--reshelfy-radius`, `--reshelfy-item-radius`, `--reshelfy-border-color`, `--reshelfy-item-border-color`, `--reshelfy-bg`, `--reshelfy-item-bg`, `--reshelfy-text-muted`, `--reshelfy-price-color`, `--reshelfy-badge-bg`, `--reshelfy-badge-color`.
 
 Example:
 
-`.relist-panel { --relist-accent: #d4af37; --relist-radius: 0; }`
+`.reshelfy-panel { --reshelfy-accent: #d4af37; --reshelfy-radius: 0; }`
 
 == Screenshots ==
 
-1. The ReList box on the product edit screen, for adding and managing return items.
+1. The Reshelfy box on the product edit screen, for adding and managing return items.
 2. The variation picker shown for a variable product.
 3. The "More buying options" panel, collapsed, as customers see it.
 4. The panel expanded, showing available return items.

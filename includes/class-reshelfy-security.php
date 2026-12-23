@@ -1,19 +1,19 @@
 <?php
 /**
- * ReList Security class.
+ * Reshelfy Security class.
  *
  * Blocks direct access to return products, excludes them from search,
  * REST API, and validates cart additions.
  *
- * @package ReList_Lite_For_WooCommerce
+ * @package Reshelfy_For_WooCommerce
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Class ReList_Security
+ * Class Reshelfy_Security
  */
-class ReList_Security {
+class Reshelfy_Security {
 
 	/**
 	 * Register all security hooks.
@@ -55,12 +55,12 @@ class ReList_Security {
 
 		$product_id = get_the_ID();
 
-		if ( ! $product_id || ! ReList_Product::is_return_item( $product_id ) ) {
+		if ( ! $product_id || ! Reshelfy_Product::is_return_item( $product_id ) ) {
 			return;
 		}
 
-		$parent_id    = (int) get_post_meta( $product_id, '_return_parent_id', true );
-		$container_id = $parent_id ? ReList_Product::resolve_container_id( $parent_id ) : 0;
+		$parent_id    = (int) get_post_meta( $product_id, '_reshelfy_parent_id', true );
+		$container_id = $parent_id ? Reshelfy_Product::resolve_container_id( $parent_id ) : 0;
 
 		// Send visitors to the original product, or to the shop if it's gone or unpublished.
 		$redirect = ( $container_id && 'publish' === get_post_status( $container_id ) )
@@ -81,11 +81,11 @@ class ReList_Security {
 		$meta_query[] = array(
 			'relation' => 'OR',
 			array(
-				'key'     => '_is_return_item',
+				'key'     => '_reshelfy_is_return_item',
 				'compare' => 'NOT EXISTS',
 			),
 			array(
-				'key'     => '_is_return_item',
+				'key'     => '_reshelfy_is_return_item',
 				'value'   => 'yes',
 				'compare' => '!=',
 			),
@@ -108,11 +108,11 @@ class ReList_Security {
 		$meta_query[] = array(
 			'relation' => 'OR',
 			array(
-				'key'     => '_is_return_item',
+				'key'     => '_reshelfy_is_return_item',
 				'compare' => 'NOT EXISTS',
 			),
 			array(
-				'key'     => '_is_return_item',
+				'key'     => '_reshelfy_is_return_item',
 				'value'   => 'yes',
 				'compare' => '!=',
 			),
@@ -131,11 +131,11 @@ class ReList_Security {
 		$args['meta_query'][] = array(
 			'relation' => 'OR',
 			array(
-				'key'     => '_is_return_item',
+				'key'     => '_reshelfy_is_return_item',
 				'compare' => 'NOT EXISTS',
 			),
 			array(
-				'key'     => '_is_return_item',
+				'key'     => '_reshelfy_is_return_item',
 				'value'   => 'yes',
 				'compare' => '!=',
 			),
@@ -169,10 +169,10 @@ class ReList_Security {
 			return $response;
 		}
 
-		if ( ReList_Product::is_return_item( (int) $matches[1] ) ) {
+		if ( Reshelfy_Product::is_return_item( (int) $matches[1] ) ) {
 			return new \WP_Error(
-				'relist_return_item_hidden',
-				__( 'Product not found.', 'relist-lite-for-woocommerce' ),
+				'reshelfy_return_item_hidden',
+				__( 'Product not found.', 'reshelfy-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -182,7 +182,7 @@ class ReList_Security {
 
 	/**
 	 * Validate that a return item being added to cart:
-	 *   1. Is actually a ReList return product (not spoofed ID).
+	 *   1. Is actually a Reshelfy return product (not spoofed ID).
 	 *   2. Belongs to a published parent product.
 	 *   3. Is in stock.
 	 *
@@ -191,23 +191,23 @@ class ReList_Security {
 	 * @return bool
 	 */
 	public static function validate_cart_addition( bool $passed, int $product_id ): bool {
-		if ( ! ReList_Product::is_return_item( $product_id ) ) {
+		if ( ! Reshelfy_Product::is_return_item( $product_id ) ) {
 			return $passed;
 		}
 
-		$parent_id = (int) get_post_meta( $product_id, '_return_parent_id', true );
+		$parent_id = (int) get_post_meta( $product_id, '_reshelfy_parent_id', true );
 
 		// The original product (and, for a variation, its variable parent) must
 		// exist and be published. A trashed variable product leaves its variations
 		// published, so checking the variation alone isn't enough.
-		$container_id = $parent_id ? ReList_Product::resolve_container_id( $parent_id ) : 0;
+		$container_id = $parent_id ? Reshelfy_Product::resolve_container_id( $parent_id ) : 0;
 		if (
 			! $parent_id
 			|| 'publish' !== get_post_status( $parent_id )
 			|| 'publish' !== get_post_status( $container_id )
 		) {
 			wc_add_notice(
-				__( 'This item is no longer available.', 'relist-lite-for-woocommerce' ),
+				__( 'This item is no longer available.', 'reshelfy-for-woocommerce' ),
 				'error'
 			);
 			return false;
@@ -217,7 +217,7 @@ class ReList_Security {
 		$product = wc_get_product( $product_id );
 		if ( ! $product || ! $product->is_in_stock() ) {
 			wc_add_notice(
-				__( 'Sorry, this return item is out of stock.', 'relist-lite-for-woocommerce' ),
+				__( 'Sorry, this return item is out of stock.', 'reshelfy-for-woocommerce' ),
 				'error'
 			);
 			return false;
@@ -236,23 +236,23 @@ class ReList_Security {
 	public static function show_condition_in_cart( array $item_data, array $cart_item ): array {
 		$product_id = $cart_item['product_id'] ?? 0;
 
-		if ( ! ReList_Product::is_return_item( $product_id ) ) {
+		if ( ! Reshelfy_Product::is_return_item( $product_id ) ) {
 			return $item_data;
 		}
 
-		$condition      = get_post_meta( $product_id, '_return_condition', true );
-		$condition_note = get_post_meta( $product_id, '_return_condition_note', true );
+		$condition      = get_post_meta( $product_id, '_reshelfy_condition', true );
+		$condition_note = get_post_meta( $product_id, '_reshelfy_condition_note', true );
 
 		if ( $condition ) {
 			$item_data[] = array(
-				'key'   => __( 'Condition', 'relist-lite-for-woocommerce' ),
-				'value' => ReList_Product::get_condition_label( $condition ),
+				'key'   => __( 'Condition', 'reshelfy-for-woocommerce' ),
+				'value' => Reshelfy_Product::get_condition_label( $condition ),
 			);
 		}
 
 		if ( $condition_note ) {
 			$item_data[] = array(
-				'key'   => __( 'Condition note', 'relist-lite-for-woocommerce' ),
+				'key'   => __( 'Condition note', 'reshelfy-for-woocommerce' ),
 				'value' => esc_html( $condition_note ),
 			);
 		}
@@ -276,24 +276,24 @@ class ReList_Security {
 	): void {
 		$product_id = $item->get_product_id();
 
-		if ( ! ReList_Product::is_return_item( $product_id ) ) {
+		if ( ! Reshelfy_Product::is_return_item( $product_id ) ) {
 			return;
 		}
 
-		$condition      = get_post_meta( $product_id, '_return_condition', true );
-		$condition_note = get_post_meta( $product_id, '_return_condition_note', true );
+		$condition      = get_post_meta( $product_id, '_reshelfy_condition', true );
+		$condition_note = get_post_meta( $product_id, '_reshelfy_condition_note', true );
 
 		if ( $condition ) {
 			$item->add_meta_data(
-				__( 'Condition', 'relist-lite-for-woocommerce' ),
-				ReList_Product::get_condition_label( $condition ),
+				__( 'Condition', 'reshelfy-for-woocommerce' ),
+				Reshelfy_Product::get_condition_label( $condition ),
 				true
 			);
 		}
 
 		if ( $condition_note ) {
 			$item->add_meta_data(
-				__( 'Condition note', 'relist-lite-for-woocommerce' ),
+				__( 'Condition note', 'reshelfy-for-woocommerce' ),
 				$condition_note,
 				true
 			);

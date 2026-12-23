@@ -1,6 +1,6 @@
 <?php
 /**
- * ReList Lifecycle class.
+ * Reshelfy Lifecycle class.
  *
  * Keeps return items in step with the product they belong to:
  *
@@ -12,21 +12,21 @@
  * Past orders are unaffected: WooCommerce stores the item name, price and the
  * condition label on the order line item itself.
  *
- * @package ReList_Lite_For_WooCommerce
+ * @package Reshelfy_For_WooCommerce
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Class ReList_Lifecycle
+ * Class Reshelfy_Lifecycle
  */
-class ReList_Lifecycle {
+class Reshelfy_Lifecycle {
 
 	/**
 	 * Meta key marking a return item that was set to draft because its original
 	 * product was trashed, so only those are published again on restore.
 	 */
-	private const PARKED_META = '_relist_parked_by_parent';
+	private const PARKED_META = '_reshelfy_parked_by_parent';
 
 	/**
 	 * Register hooks.
@@ -93,7 +93,7 @@ class ReList_Lifecycle {
 	public static function on_before_delete( int $post_id, $post = null ): void {
 		$post_type = $post instanceof \WP_Post ? $post->post_type : get_post_type( $post_id );
 
-		if ( ! in_array( $post_type, array( 'product', 'product_variation' ), true ) || ReList_Product::is_return_item( $post_id ) ) {
+		if ( ! in_array( $post_type, array( 'product', 'product_variation' ), true ) || Reshelfy_Product::is_return_item( $post_id ) ) {
 			return;
 		}
 
@@ -114,7 +114,7 @@ class ReList_Lifecycle {
 		if ( $container_id ) {
 			$remaining = self::find_return_item_ids( self::target_ids_for( $container_id, $post_id ), 'any' );
 			if ( empty( $remaining ) ) {
-				delete_post_meta( $container_id, '_relist_has_returns' );
+				delete_post_meta( $container_id, '_reshelfy_has_returns' );
 			}
 		}
 	}
@@ -126,7 +126,7 @@ class ReList_Lifecycle {
 	 * @return bool
 	 */
 	private static function is_original_product( int $post_id ): bool {
-		return 'product' === get_post_type( $post_id ) && ! ReList_Product::is_return_item( $post_id );
+		return 'product' === get_post_type( $post_id ) && ! Reshelfy_Product::is_return_item( $post_id );
 	}
 
 	/**
@@ -179,11 +179,11 @@ class ReList_Lifecycle {
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- only runs when a product is trashed, restored or deleted.
 				'meta_query'     => array(
 					array(
-						'key'   => '_is_return_item',
+						'key'   => '_reshelfy_is_return_item',
 						'value' => 'yes',
 					),
 					array(
-						'key'     => '_return_parent_id',
+						'key'     => '_reshelfy_parent_id',
 						'value'   => array_map( 'absint', $target_ids ),
 						'compare' => 'IN',
 						'type'    => 'NUMERIC',

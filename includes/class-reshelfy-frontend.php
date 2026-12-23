@@ -1,19 +1,19 @@
 <?php
 /**
- * ReList Frontend class.
+ * Reshelfy Frontend class.
  *
  * Renders the "More options" panel on the product detail page (PDP)
  * and enqueues frontend assets.
  *
- * @package ReList_Lite_For_WooCommerce
+ * @package Reshelfy_For_WooCommerce
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Class ReList_Frontend
+ * Class Reshelfy_Frontend
  */
-class ReList_Frontend {
+class Reshelfy_Frontend {
 
 	/**
 	 * Register all frontend hooks.
@@ -30,21 +30,21 @@ class ReList_Frontend {
 		// Loads a variable product's return items for whichever variation the
 		// customer has selected; guests can browse and buy, so this needs the
 		// nopriv variant too.
-		add_action( 'wp_ajax_relist_get_variation_panel', array( __CLASS__, 'ajax_get_variation_panel' ) );
-		add_action( 'wp_ajax_nopriv_relist_get_variation_panel', array( __CLASS__, 'ajax_get_variation_panel' ) );
+		add_action( 'wp_ajax_reshelfy_get_variation_panel', array( __CLASS__, 'ajax_get_variation_panel' ) );
+		add_action( 'wp_ajax_nopriv_reshelfy_get_variation_panel', array( __CLASS__, 'ajax_get_variation_panel' ) );
 	}
 
 	/**
-	 * Render the ReList "More options" panel on the PDP.
+	 * Render the Reshelfy "More options" panel on the PDP.
 	 *
 	 * Only renders if:
 	 *   - We're on a single product page.
-	 *   - The product has the _relist_has_returns flag.
+	 *   - The product has the _reshelfy_has_returns flag.
 	 *   - At least one return item is in stock.
 	 *
 	 * For a variable product, which variation is selected isn't known until the
 	 * customer picks attributes client-side, so this renders an empty, hidden
-	 * shell instead; relist-frontend.js fills it in via AJAX once WooCommerce's
+	 * shell instead; reshelfy-frontend.js fills it in via AJAX once WooCommerce's
 	 * variation form finds a matching variation.
 	 */
 	public static function render_panel(): void {
@@ -59,22 +59,22 @@ class ReList_Frontend {
 		}
 
 		// Quick check before running the full query.
-		if ( ! ReList_Product::parent_has_returns( $product->get_id() ) ) {
+		if ( ! Reshelfy_Product::parent_has_returns( $product->get_id() ) ) {
 			return;
 		}
 
 		if ( $product->is_type( 'variable' ) ) {
-			echo '<div class="relist-panel relist-panel--variable" id="relist-panel" data-relist-variable="1" style="display:none;"></div>';
+			echo '<div class="reshelfy-panel reshelfy-panel--variable" id="reshelfy-panel" data-reshelfy-variable="1" style="display:none;"></div>';
 			return;
 		}
 
-		$return_items = ReList_Product::get_by_parent( $product->get_id(), true );
+		$return_items = Reshelfy_Product::get_by_parent( $product->get_id(), true );
 
 		if ( empty( $return_items ) ) {
 			return;
 		}
 
-		include RELIST_PLUGIN_DIR . 'frontend/views/pdp-panel.php';
+		include RESHELFY_PLUGIN_DIR . 'frontend/views/pdp-panel.php';
 	}
 
 	/**
@@ -94,47 +94,47 @@ class ReList_Frontend {
 		$product = wc_get_product( get_queried_object_id() );
 
 		// Only load assets if this product actually has return items.
-		if ( ! $product instanceof \WC_Product || ! ReList_Product::parent_has_returns( $product->get_id() ) ) {
+		if ( ! $product instanceof \WC_Product || ! Reshelfy_Product::parent_has_returns( $product->get_id() ) ) {
 			return;
 		}
 
 		/**
 		 * Filters whether the plugin's own frontend stylesheet loads.
 		 *
-		 * Set to false (e.g. `add_filter( 'relist_load_frontend_styles', '__return_false' );`)
+		 * Set to false (e.g. `add_filter( 'reshelfy_load_frontend_styles', '__return_false' );`)
 		 * on a site that fully re-skins the panel itself, to avoid shipping styles
 		 * that are just going to be overridden anyway. The panel's JS (needed for
 		 * the collapsible toggle) still loads either way.
 		 *
 		 * @since 1.0.0
-		 * @param bool $load_styles Whether to enqueue relist-frontend.css. Default true.
+		 * @param bool $load_styles Whether to enqueue reshelfy-frontend.css. Default true.
 		 */
-		if ( apply_filters( 'relist_load_frontend_styles', true ) ) {
+		if ( apply_filters( 'reshelfy_load_frontend_styles', true ) ) {
 			wp_enqueue_style(
-				'relist-frontend',
-				RELIST_PLUGIN_URL . 'frontend/assets/relist-frontend.css',
+				'reshelfy-frontend',
+				RESHELFY_PLUGIN_URL . 'frontend/assets/reshelfy-frontend.css',
 				array(),
-				RELIST_VERSION
+				RESHELFY_VERSION
 			);
 		}
 
 		wp_enqueue_script(
-			'relist-frontend',
-			RELIST_PLUGIN_URL . 'frontend/assets/relist-frontend.js',
+			'reshelfy-frontend',
+			RESHELFY_PLUGIN_URL . 'frontend/assets/reshelfy-frontend.js',
 			array( 'jquery' ),
-			RELIST_VERSION,
+			RESHELFY_VERSION,
 			true
 		);
 
 		wp_localize_script(
-			'relist-frontend',
-			'relistFrontend',
+			'reshelfy-frontend',
+			'reshelfyFrontend',
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'relist_frontend_nonce' ),
+				'nonce'   => wp_create_nonce( 'reshelfy_frontend_nonce' ),
 				'i18n'    => array(
-					'addedToCart' => __( 'Added to cart!', 'relist-lite-for-woocommerce' ),
-					'error'       => __( 'Something went wrong. Please try again.', 'relist-lite-for-woocommerce' ),
+					'addedToCart' => __( 'Added to cart!', 'reshelfy-for-woocommerce' ),
+					'error'       => __( 'Something went wrong. Please try again.', 'reshelfy-for-woocommerce' ),
 				),
 			)
 		);
@@ -147,7 +147,7 @@ class ReList_Frontend {
 	 * without the `_nopriv_` suffix.
 	 */
 	public static function ajax_get_variation_panel(): void {
-		check_ajax_referer( 'relist_frontend_nonce', 'nonce' );
+		check_ajax_referer( 'reshelfy_frontend_nonce', 'nonce' );
 
 		$variation_id = absint( $_POST['variation_id'] ?? 0 );
 		$variation    = $variation_id ? wc_get_product( $variation_id ) : false;
@@ -156,17 +156,17 @@ class ReList_Frontend {
 			wp_send_json_error();
 		}
 
-		$return_items = ReList_Product::get_by_parent( $variation_id, true );
+		$return_items = Reshelfy_Product::get_by_parent( $variation_id, true );
 
 		if ( empty( $return_items ) ) {
 			wp_send_json_success( array( 'html' => '' ) );
 		}
 
-		// pdp-panel.php expects $product (used for the 'relist_panel_subtitle' filter context).
+		// pdp-panel.php expects $product (used for the 'reshelfy_panel_subtitle' filter context).
 		$product = $variation;
 
 		ob_start();
-		include RELIST_PLUGIN_DIR . 'frontend/views/pdp-panel.php';
+		include RESHELFY_PLUGIN_DIR . 'frontend/views/pdp-panel.php';
 		$html = ob_get_clean();
 
 		wp_send_json_success( array( 'html' => $html ) );

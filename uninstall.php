@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall ReList Lite for WooCommerce.
+ * Uninstall Reshelfy.
  *
  * Runs when the plugin is deleted via the WordPress admin.
  * Removes all plugin data: return item products, plugin postmeta and options.
@@ -8,7 +8,7 @@
  * Uses WordPress APIs only (no direct SQL): wp_delete_post() also removes each
  * return item's postmeta and term relationships and updates term counts.
  *
- * @package ReList_Lite_For_WooCommerce
+ * @package Reshelfy_For_WooCommerce
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
@@ -18,7 +18,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  *
  * Wrapped in a prefixed function so its variables stay out of the global scope.
  */
-function relist_run_uninstall(): void {
+function reshelfy_run_uninstall(): void {
 	// Delete return items in batches, so a large store doesn't run out of memory.
 	do {
 		$return_item_ids = get_posts(
@@ -29,7 +29,7 @@ function relist_run_uninstall(): void {
 				'fields'         => 'ids',
 				'no_found_rows'  => true,
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- one-time uninstall cleanup, not a runtime hot path.
-				'meta_key'       => '_is_return_item',
+				'meta_key'       => '_reshelfy_is_return_item',
 				'meta_value'     => 'yes', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- see above.
 			)
 		);
@@ -44,10 +44,10 @@ function relist_run_uninstall(): void {
 	} while ( ! empty( $return_item_ids ) && $deleted > 0 );
 
 	// Remove the "has return items" flag from original products.
-	delete_post_meta_by_key( '_relist_has_returns' );
+	delete_post_meta_by_key( '_reshelfy_has_returns' );
 
 	// Remove plugin options.
-	delete_option( 'relist_version' );
+	delete_option( 'reshelfy_version' );
 }
 
-relist_run_uninstall();
+reshelfy_run_uninstall();

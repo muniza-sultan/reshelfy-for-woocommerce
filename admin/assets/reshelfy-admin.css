@@ -1,24 +1,24 @@
-/* ReList Lite for WooCommerce - Admin Styles */
+/* Reshelfy - Admin Styles */
 
-.relist-meta-box {
+.reshelfy-meta-box {
 	padding: 4px 0;
 }
 
-.relist-table {
+.reshelfy-table {
 	width: 100%;
 	border-collapse: collapse;
 	margin-bottom: 16px;
 }
 
-.relist-table th,
-.relist-table td {
+.reshelfy-table th,
+.reshelfy-table td {
 	padding: 8px 12px;
 	text-align: left;
 	border-bottom: 1px solid #e0e0e0;
 	vertical-align: middle;
 }
 
-.relist-table th {
+.reshelfy-table th {
 	background: #f9f9f9;
 	font-weight: 600;
 	font-size: 12px;
@@ -26,75 +26,75 @@
 	color: #555;
 }
 
-.relist-actions {
+.reshelfy-actions {
 	display: flex;
 	gap: 6px;
 	align-items: center;
 }
 
-.relist-divider {
+.reshelfy-divider {
 	margin: 16px 0;
 	border: none;
 	border-top: 1px solid #e0e0e0;
 }
 
-.relist-form-table th {
+.reshelfy-form-table th {
 	width: 160px;
 	padding: 10px 0;
 }
 
-.relist-form-table td {
+.reshelfy-form-table td {
 	padding: 10px 0;
 }
 
-.relist-form-table input[type="number"],
-.relist-form-table textarea,
-.relist-form-table select {
+.reshelfy-form-table input[type="number"],
+.reshelfy-form-table textarea,
+.reshelfy-form-table select {
 	width: 100%;
 	max-width: 340px;
 }
 
-.relist-form-actions {
+.reshelfy-form-actions {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	margin-top: 12px;
 }
 
-.relist-feedback {
+.reshelfy-feedback {
 	font-size: 13px;
 	color: #2e7d32;
 }
 
-.relist-feedback.relist-feedback--error {
+.reshelfy-feedback.reshelfy-feedback--error {
 	color: #c62828;
 }
 
-.relist-empty-state {
+.reshelfy-empty-state {
 	color: #888;
 	font-style: italic;
 }
 
 /* Condition badges */
-.relist-condition-badge {
+.reshelfy-condition-badge {
 	display: inline-block;
 	padding: 2px 8px;
 	border-radius: 12px;
 	font-size: 12px;
 	font-weight: 600;
-	/* Neutral default so custom conditions (added via WooCommerce -> Settings -> ReList) */
+	/* Neutral default so custom conditions (added via WooCommerce -> Settings -> Reshelfy) */
 	/* still look intentional even without a dedicated color rule below. */
 	background: #eceff1;
 	color: #37474f;
 }
 
-.relist-condition--like_new   { background: #e8f5e9; color: #1b5e20; }
-.relist-condition--very_good  { background: #e3f2fd; color: #0d47a1; }
-.relist-condition--good       { background: #fff8e1; color: #e65100; }
-.relist-condition--acceptable { background: #fce4ec; color: #880e4f; }
+.reshelfy-condition--like_new   { background: #e8f5e9; color: #1b5e20; }
+.reshelfy-condition--very_good  { background: #e3f2fd; color: #0d47a1; }
+.reshelfy-condition--good       { background: #fff8e1; color: #e65100; }
+.reshelfy-condition--acceptable { background: #fce4ec; color: #880e4f; }
 
 /* Product list badges */
-.relist-badge {
+.reshelfy-badge {
 	display: inline-block;
 	padding: 2px 8px;
 	border-radius: 10px;
@@ -102,17 +102,17 @@
 	font-weight: 600;
 }
 
-.relist-badge--return { background: #e3f2fd; color: #0d47a1; }
-.relist-badge--count  { background: #f3e5f5; color: #4a148c; }
-.relist-none          { color: #aaa; }
+.reshelfy-badge--return { background: #e3f2fd; color: #0d47a1; }
+.reshelfy-badge--count  { background: #f3e5f5; color: #4a148c; }
+.reshelfy-none          { color: #aaa; }
 
-.relist-form__title {
+.reshelfy-form__title {
 	margin: 0 0 12px;
 	font-size: 14px;
 }
 
 /* Product list: grey one-line label under a return item's name. */
-.wp-list-table .column-name .relist-list-label {
+.wp-list-table .column-name .reshelfy-list-label {
 	display: block;
 	margin-top: 2px;
 	max-width: 100%;

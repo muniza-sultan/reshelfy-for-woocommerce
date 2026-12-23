@@ -1,20 +1,20 @@
 <?php
 /**
- * ReList Product class.
+ * Reshelfy Product class.
  *
  * Handles creation, reading, updating, and deletion of return products.
  * Each return item is a hidden WooCommerce simple product linked to a parent
  * product (or, for a variable product, to one specific variation).
  *
- * @package ReList_Lite_For_WooCommerce
+ * @package Reshelfy_For_WooCommerce
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Class ReList_Product
+ * Class Reshelfy_Product
  */
-class ReList_Product {
+class Reshelfy_Product {
 
 	/**
 	 * Valid condition grades.
@@ -37,10 +37,10 @@ class ReList_Product {
 	 */
 	public static function default_conditions(): array {
 		return array(
-			'like_new'   => __( 'Like New', 'relist-lite-for-woocommerce' ),
-			'very_good'  => __( 'Very Good', 'relist-lite-for-woocommerce' ),
-			'good'       => __( 'Good', 'relist-lite-for-woocommerce' ),
-			'acceptable' => __( 'Acceptable', 'relist-lite-for-woocommerce' ),
+			'like_new'   => __( 'Like New', 'reshelfy-for-woocommerce' ),
+			'very_good'  => __( 'Very Good', 'reshelfy-for-woocommerce' ),
+			'good'       => __( 'Good', 'reshelfy-for-woocommerce' ),
+			'acceptable' => __( 'Acceptable', 'reshelfy-for-woocommerce' ),
 		);
 	}
 
@@ -61,7 +61,7 @@ class ReList_Product {
 		 * @since 1.0.0
 		 * @param array<string, string> $conditions Condition key => label.
 		 */
-		$filtered = apply_filters( 'relist_conditions', $defaults );
+		$filtered = apply_filters( 'reshelfy_conditions', $defaults );
 
 		if ( ! is_array( $filtered ) ) {
 			return $defaults;
@@ -100,24 +100,24 @@ class ReList_Product {
 		$parent = wc_get_product( $parent_id );
 
 		if ( ! $parent ) {
-			return new \WP_Error( 'invalid_parent', __( 'Parent product not found.', 'relist-lite-for-woocommerce' ) );
+			return new \WP_Error( 'invalid_parent', __( 'Parent product not found.', 'reshelfy-for-woocommerce' ) );
 		}
 
 		// Validate condition.
 		$condition = sanitize_key( $data['condition'] ?? '' );
 		if ( ! array_key_exists( $condition, self::$conditions ) ) {
-			return new \WP_Error( 'invalid_condition', __( 'Invalid condition value.', 'relist-lite-for-woocommerce' ) );
+			return new \WP_Error( 'invalid_condition', __( 'Invalid condition value.', 'reshelfy-for-woocommerce' ) );
 		}
 
 		// Validate price.
 		$price = wc_format_decimal( $data['price'] ?? 0 );
 		if ( $price <= 0 ) {
-			return new \WP_Error( 'invalid_price', __( 'Price must be greater than zero.', 'relist-lite-for-woocommerce' ) );
+			return new \WP_Error( 'invalid_price', __( 'Price must be greater than zero.', 'reshelfy-for-woocommerce' ) );
 		}
 
 		$original_price = self::get_original_price( $parent );
 		if ( null !== $original_price && $price > $original_price ) {
-			return new \WP_Error( 'price_exceeds_original', __( 'Return item price cannot be greater than the original product price.', 'relist-lite-for-woocommerce' ) );
+			return new \WP_Error( 'price_exceeds_original', __( 'Return item price cannot be greater than the original product price.', 'reshelfy-for-woocommerce' ) );
 		}
 
 		// Validate quantity.
@@ -183,18 +183,18 @@ class ReList_Product {
 		$return_product_id = $return_product->save();
 
 		if ( ! $return_product_id ) {
-			return new \WP_Error( 'save_failed', __( 'Failed to save return product.', 'relist-lite-for-woocommerce' ) );
+			return new \WP_Error( 'save_failed', __( 'Failed to save return product.', 'reshelfy-for-woocommerce' ) );
 		}
 
-		// Store ReList-specific meta.
-		update_post_meta( $return_product_id, '_is_return_item', 'yes' );
-		update_post_meta( $return_product_id, '_return_parent_id', $parent_id );
-		update_post_meta( $return_product_id, '_return_condition', $condition );
-		update_post_meta( $return_product_id, '_return_condition_note', sanitize_textarea_field( $data['condition_note'] ?? '' ) );
+		// Store Reshelfy-specific meta.
+		update_post_meta( $return_product_id, '_reshelfy_is_return_item', 'yes' );
+		update_post_meta( $return_product_id, '_reshelfy_parent_id', $parent_id );
+		update_post_meta( $return_product_id, '_reshelfy_condition', $condition );
+		update_post_meta( $return_product_id, '_reshelfy_condition_note', sanitize_textarea_field( $data['condition_note'] ?? '' ) );
 
 		// Flag the container product (the variable parent, for a variation) so we know
 		// it has return items somewhere, avoiding an expensive query on every PDP/meta-box load.
-		update_post_meta( self::resolve_container_id( $parent_id ), '_relist_has_returns', 'yes' );
+		update_post_meta( self::resolve_container_id( $parent_id ), '_reshelfy_has_returns', 'yes' );
 
 		return $return_product_id;
 	}
@@ -208,23 +208,23 @@ class ReList_Product {
 	 */
 	public static function update( int $return_product_id, array $data ): bool|\WP_Error {
 		if ( ! self::is_return_item( $return_product_id ) ) {
-			return new \WP_Error( 'not_return_item', __( 'Product is not a ReList return item.', 'relist-lite-for-woocommerce' ) );
+			return new \WP_Error( 'not_return_item', __( 'Product is not a Reshelfy return item.', 'reshelfy-for-woocommerce' ) );
 		}
 
 		$product = wc_get_product( $return_product_id );
 		if ( ! $product ) {
-			return new \WP_Error( 'not_found', __( 'Return product not found.', 'relist-lite-for-woocommerce' ) );
+			return new \WP_Error( 'not_found', __( 'Return product not found.', 'reshelfy-for-woocommerce' ) );
 		}
 
 		if ( isset( $data['price'] ) ) {
 			$price = wc_format_decimal( $data['price'] );
 
-			$parent_id      = (int) get_post_meta( $return_product_id, '_return_parent_id', true );
+			$parent_id      = (int) get_post_meta( $return_product_id, '_reshelfy_parent_id', true );
 			$parent         = $parent_id ? wc_get_product( $parent_id ) : false;
 			$original_price = $parent ? self::get_original_price( $parent ) : null;
 
 			if ( null !== $original_price && $price > $original_price ) {
-				return new \WP_Error( 'price_exceeds_original', __( 'Return item price cannot be greater than the original product price.', 'relist-lite-for-woocommerce' ) );
+				return new \WP_Error( 'price_exceeds_original', __( 'Return item price cannot be greater than the original product price.', 'reshelfy-for-woocommerce' ) );
 			}
 
 			$product->set_regular_price( $price );
@@ -238,12 +238,12 @@ class ReList_Product {
 		if ( isset( $data['condition'] ) ) {
 			$condition = sanitize_key( $data['condition'] );
 			if ( array_key_exists( $condition, self::$conditions ) ) {
-				update_post_meta( $return_product_id, '_return_condition', $condition );
+				update_post_meta( $return_product_id, '_reshelfy_condition', $condition );
 			}
 		}
 
 		if ( isset( $data['condition_note'] ) ) {
-			update_post_meta( $return_product_id, '_return_condition_note', sanitize_textarea_field( $data['condition_note'] ) );
+			update_post_meta( $return_product_id, '_reshelfy_condition_note', sanitize_textarea_field( $data['condition_note'] ) );
 		}
 
 		$product->save();
@@ -259,10 +259,10 @@ class ReList_Product {
 	 */
 	public static function delete( int $return_product_id ): bool|\WP_Error {
 		if ( ! self::is_return_item( $return_product_id ) ) {
-			return new \WP_Error( 'not_return_item', __( 'Product is not a ReList return item.', 'relist-lite-for-woocommerce' ) );
+			return new \WP_Error( 'not_return_item', __( 'Product is not a Reshelfy return item.', 'reshelfy-for-woocommerce' ) );
 		}
 
-		$parent_id    = (int) get_post_meta( $return_product_id, '_return_parent_id', true );
+		$parent_id    = (int) get_post_meta( $return_product_id, '_reshelfy_parent_id', true );
 		$container_id = $parent_id ? self::resolve_container_id( $parent_id ) : 0;
 
 		// Force delete (skip trash) since this is a hidden utility product.
@@ -271,7 +271,7 @@ class ReList_Product {
 		// If the container product has no return items left anywhere (across all its
 		// variations, for a variable product), remove the flag.
 		if ( $container_id && empty( self::get_by_container( $container_id ) ) ) {
-			delete_post_meta( $container_id, '_relist_has_returns' );
+			delete_post_meta( $container_id, '_reshelfy_has_returns' );
 		}
 
 		return true;
@@ -281,7 +281,7 @@ class ReList_Product {
 	 * Get all return products for a given parent product or variation ID.
 	 *
 	 * @param int  $parent_id     Product or variation ID -- the exact value stored in
-	 *                            each matching return item's _return_parent_id meta.
+	 *                            each matching return item's _reshelfy_parent_id meta.
 	 * @param bool $in_stock_only Whether to exclude out-of-stock items. Default false
 	 *                            (admin views need to see and manage every return item,
 	 *                            including sold-out ones; only customer-facing views
@@ -324,7 +324,7 @@ class ReList_Product {
 	 * Shared query behind get_by_parent() and get_by_container().
 	 *
 	 * @param int[] $target_ids    One or more product/variation IDs to match against
-	 *                             each return item's _return_parent_id meta.
+	 *                             each return item's _reshelfy_parent_id meta.
 	 * @param bool  $in_stock_only Whether to exclude out-of-stock items.
 	 * @return \WC_Product[] Array of WC_Product objects, sorted by price ascending.
 	 */
@@ -335,14 +335,14 @@ class ReList_Product {
 			'post_type'      => 'product',
 			'post_status'    => 'publish',
 			'posts_per_page' => -1,
-			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- guarded by the _relist_has_returns flag on the container product; only runs when return items are known to exist.
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- guarded by the _reshelfy_has_returns flag on the container product; only runs when return items are known to exist.
 			'meta_query'     => array(
 				array(
-					'key'   => '_is_return_item',
+					'key'   => '_reshelfy_is_return_item',
 					'value' => 'yes',
 				),
 				array(
-					'key'     => '_return_parent_id',
+					'key'     => '_reshelfy_parent_id',
 					'value'   => $target_ids,
 					'compare' => 'IN',
 					'type'    => 'NUMERIC',
@@ -383,7 +383,7 @@ class ReList_Product {
 	 * @return string
 	 */
 	public static function get_panel_label( ?\WC_Product $product = null ): string {
-		$default = __( 'More buying options', 'relist-lite-for-woocommerce' );
+		$default = __( 'More buying options', 'reshelfy-for-woocommerce' );
 
 		/**
 		 * Filters the label on the toggle that opens the return items panel.
@@ -394,19 +394,19 @@ class ReList_Product {
 		 * @param string           $label   The label. Default 'More buying options'.
 		 * @param \WC_Product|null $product The product (or selected variation) the panel is for.
 		 */
-		$label = trim( wp_strip_all_tags( (string) apply_filters( 'relist_panel_label', $default, $product ) ) );
+		$label = trim( wp_strip_all_tags( (string) apply_filters( 'reshelfy_panel_label', $default, $product ) ) );
 
 		return ( '' !== $label ) ? $label : $default;
 	}
 
 	/**
-	 * Check whether a product ID is a ReList return item.
+	 * Check whether a product ID is a Reshelfy return item.
 	 *
 	 * @param int $product_id Product ID to check.
 	 * @return bool
 	 */
 	public static function is_return_item( int $product_id ): bool {
-		return 'yes' === get_post_meta( $product_id, '_is_return_item', true );
+		return 'yes' === get_post_meta( $product_id, '_reshelfy_is_return_item', true );
 	}
 
 	/**
@@ -420,17 +420,17 @@ class ReList_Product {
 	 * @return bool
 	 */
 	public static function parent_has_returns( int $parent_id ): bool {
-		return 'yes' === get_post_meta( $parent_id, '_relist_has_returns', true );
+		return 'yes' === get_post_meta( $parent_id, '_reshelfy_has_returns', true );
 	}
 
 	/**
-	 * Resolve which product a return item's `_relist_has_returns` flag belongs to.
+	 * Resolve which product a return item's `_reshelfy_has_returns` flag belongs to.
 	 *
 	 * For a variation, that's its parent (variable) product -- the ID whose edit
-	 * screen shows the ReList meta box and whose PDP shows the frontend panel. For
+	 * screen shows the Reshelfy meta box and whose PDP shows the frontend panel. For
 	 * anything else (a simple product), it's the product itself.
 	 *
-	 * @param int $product_id A product or variation ID, e.g. from _return_parent_id.
+	 * @param int $product_id A product or variation ID, e.g. from _reshelfy_parent_id.
 	 * @return int
 	 */
 	public static function resolve_container_id( int $product_id ): int {
@@ -543,7 +543,7 @@ class ReList_Product {
 		 * @param string           $prefix The prefix. Default 'R'.
 		 * @param \WC_Product|false $parent The original product or variation.
 		 */
-		$prefix = wc_clean( (string) apply_filters( 'relist_sku_prefix', 'R', $parent ) );
+		$prefix = wc_clean( (string) apply_filters( 'reshelfy_sku_prefix', 'R', $parent ) );
 
 		$number = 1;
 		$sku    = $base . '-' . $prefix . $number;
@@ -568,7 +568,7 @@ class ReList_Product {
 		 * @param string           $condition The return item's condition key, e.g. like_new.
 		 * @param int              $number    The running number used in the proposed SKU.
 		 */
-		$filtered = wc_clean( (string) apply_filters( 'relist_return_item_sku', $sku, $parent, $condition, $number ) );
+		$filtered = wc_clean( (string) apply_filters( 'reshelfy_return_item_sku', $sku, $parent, $condition, $number ) );
 
 		if ( '' !== $filtered && $filtered !== $sku && wc_product_has_unique_sku( 0, $filtered ) ) {
 			return $filtered;

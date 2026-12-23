@@ -1,19 +1,19 @@
 <?php
 /**
- * ReList Admin class.
+ * Reshelfy Admin class.
  *
  * Handles the admin UI: meta box on product edit page,
  * product list column, and AJAX save/delete handlers.
  *
- * @package ReList_Lite_For_WooCommerce
+ * @package Reshelfy_For_WooCommerce
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Class ReList_Admin
+ * Class Reshelfy_Admin
  */
-class ReList_Admin {
+class Reshelfy_Admin {
 
 	/**
 	 * Register all admin hooks.
@@ -39,17 +39,17 @@ class ReList_Admin {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 
 		// AJAX handlers.
-		add_action( 'wp_ajax_relist_save_return_item', array( __CLASS__, 'ajax_save_return_item' ) );
-		add_action( 'wp_ajax_relist_delete_return_item', array( __CLASS__, 'ajax_delete_return_item' ) );
+		add_action( 'wp_ajax_reshelfy_save_return_item', array( __CLASS__, 'ajax_save_return_item' ) );
+		add_action( 'wp_ajax_reshelfy_delete_return_item', array( __CLASS__, 'ajax_delete_return_item' ) );
 	}
 
 	/**
-	 * Register the ReList meta box on the product edit page.
+	 * Register the Reshelfy meta box on the product edit page.
 	 */
 	public static function register_meta_box(): void {
 		add_meta_box(
-			'relist-return-items',
-			__( 'ReList - Return Items', 'relist-lite-for-woocommerce' ),
+			'reshelfy-return-items',
+			__( 'Reshelfy - Return Items', 'reshelfy-for-woocommerce' ),
 			array( __CLASS__, 'render_meta_box' ),
 			'product',
 			'normal',
@@ -64,12 +64,12 @@ class ReList_Admin {
 	 */
 	public static function render_meta_box( \WP_Post $post ): void {
 		// Don't show on return items themselves.
-		if ( ReList_Product::is_return_item( $post->ID ) ) {
-			echo '<p>' . esc_html__( 'This product is itself a ReList return item.', 'relist-lite-for-woocommerce' ) . '</p>';
+		if ( Reshelfy_Product::is_return_item( $post->ID ) ) {
+			echo '<p>' . esc_html__( 'This product is itself a Reshelfy return item.', 'reshelfy-for-woocommerce' ) . '</p>';
 			return;
 		}
 
-		wp_nonce_field( 'relist_meta_box_nonce', 'relist_nonce' );
+		wp_nonce_field( 'reshelfy_meta_box_nonce', 'reshelfy_nonce' );
 
 		$product     = wc_get_product( $post->ID );
 		$is_variable = $product && $product->is_type( 'variable' );
@@ -77,9 +77,9 @@ class ReList_Admin {
 
 		// A variable product's return items live on its variations, not on the
 		// variable product's own ID, so the container-aware lookup is required here.
-		$return_items = ReList_Product::get_by_container( $post->ID );
+		$return_items = Reshelfy_Product::get_by_container( $post->ID );
 
-		include RELIST_PLUGIN_DIR . 'admin/views/meta-box.php';
+		include RESHELFY_PLUGIN_DIR . 'admin/views/meta-box.php';
 	}
 
 	/**
@@ -102,7 +102,7 @@ class ReList_Admin {
 
 			if ( $variation->get_sku() ) {
 				/* translators: 1: variation attribute summary, 2: variation SKU */
-				$label = sprintf( __( '%1$s (SKU: %2$s)', 'relist-lite-for-woocommerce' ), $label, $variation->get_sku() );
+				$label = sprintf( __( '%1$s (SKU: %2$s)', 'reshelfy-for-woocommerce' ), $label, $variation->get_sku() );
 			}
 
 			$choices[ $variation_id ] = $label;
@@ -122,7 +122,7 @@ class ReList_Admin {
 		foreach ( $columns as $key => $label ) {
 			$new[ $key ] = $label;
 			if ( 'name' === $key ) {
-				$new['relist_returns'] = __( 'Returns', 'relist-lite-for-woocommerce' );
+				$new['reshelfy_returns'] = __( 'Returns', 'reshelfy-for-woocommerce' );
 			}
 		}
 		return $new;
@@ -135,34 +135,34 @@ class ReList_Admin {
 	 * @param int    $post_id Product post ID.
 	 */
 	public static function render_product_list_column( string $column, int $post_id ): void {
-		if ( 'relist_returns' !== $column ) {
+		if ( 'reshelfy_returns' !== $column ) {
 			return;
 		}
 
-		if ( ReList_Product::is_return_item( $post_id ) ) {
-			$parent_id  = (int) get_post_meta( $post_id, '_return_parent_id', true );
+		if ( Reshelfy_Product::is_return_item( $post_id ) ) {
+			$parent_id  = (int) get_post_meta( $post_id, '_reshelfy_parent_id', true );
 			$parent_url = $parent_id ? get_edit_post_link( $parent_id ) : '#';
-			$condition  = get_post_meta( $post_id, '_return_condition', true );
-			echo '<span class="relist-badge relist-badge--return">' .
-				esc_html( ReList_Product::get_condition_label( $condition ) ) .
+			$condition  = get_post_meta( $post_id, '_reshelfy_condition', true );
+			echo '<span class="reshelfy-badge reshelfy-badge--return">' .
+				esc_html( Reshelfy_Product::get_condition_label( $condition ) ) .
 				'</span> <a href="' . esc_url( $parent_url ) . '">' .
-				esc_html__( 'View parent', 'relist-lite-for-woocommerce' ) .
+				esc_html__( 'View parent', 'reshelfy-for-woocommerce' ) .
 				'</a>';
 			return;
 		}
 
-		if ( ReList_Product::parent_has_returns( $post_id ) ) {
+		if ( Reshelfy_Product::parent_has_returns( $post_id ) ) {
 			// Container-aware: a variable product's items live on its variations.
-			$items = ReList_Product::get_by_container( $post_id );
-			echo '<span class="relist-badge relist-badge--count">' .
+			$items = Reshelfy_Product::get_by_container( $post_id );
+			echo '<span class="reshelfy-badge reshelfy-badge--count">' .
 				sprintf(
 					/* translators: %d: number of return items */
-					esc_html( _n( '%d return item', '%d return items', count( $items ), 'relist-lite-for-woocommerce' ) ),
+					esc_html( _n( '%d return item', '%d return items', count( $items ), 'reshelfy-for-woocommerce' ) ),
 					count( $items )
 				) .
 				'</span>';
 		} else {
-			echo '<span class="relist-none">-</span>';
+			echo '<span class="reshelfy-none">-</span>';
 		}
 	}
 
@@ -175,16 +175,16 @@ class ReList_Admin {
 	 * @param int    $post_id Product post ID.
 	 */
 	public static function render_return_item_label( string $column, int $post_id ): void {
-		if ( 'name' !== $column || ! ReList_Product::is_return_item( $post_id ) ) {
+		if ( 'name' !== $column || ! Reshelfy_Product::is_return_item( $post_id ) ) {
 			return;
 		}
 
-		$condition = (string) get_post_meta( $post_id, '_return_condition', true );
-		$note      = trim( (string) get_post_meta( $post_id, '_return_condition_note', true ) );
+		$condition = (string) get_post_meta( $post_id, '_reshelfy_condition', true );
+		$note      = trim( (string) get_post_meta( $post_id, '_reshelfy_condition_note', true ) );
 
 		$parts = array(
-			__( 'Return item', 'relist-lite-for-woocommerce' ),
-			ReList_Product::get_condition_label( $condition ),
+			__( 'Return item', 'reshelfy-for-woocommerce' ),
+			Reshelfy_Product::get_condition_label( $condition ),
 		);
 
 		if ( '' !== $note ) {
@@ -194,7 +194,7 @@ class ReList_Admin {
 		}
 
 		printf(
-			'<span class="relist-list-label" title="%1$s">%2$s</span>',
+			'<span class="reshelfy-list-label" title="%1$s">%2$s</span>',
 			esc_attr( $note ),
 			esc_html( implode( ' · ', $parts ) )
 		);
@@ -208,19 +208,19 @@ class ReList_Admin {
 	 * @return array<string, string>
 	 */
 	public static function add_view_original_row_action( array $actions, \WP_Post $post ): array {
-		if ( 'product' !== $post->post_type || ! ReList_Product::is_return_item( $post->ID ) ) {
+		if ( 'product' !== $post->post_type || ! Reshelfy_Product::is_return_item( $post->ID ) ) {
 			return $actions;
 		}
 
-		$parent_id    = (int) get_post_meta( $post->ID, '_return_parent_id', true );
-		$container_id = $parent_id ? ReList_Product::resolve_container_id( $parent_id ) : 0;
+		$parent_id    = (int) get_post_meta( $post->ID, '_reshelfy_parent_id', true );
+		$container_id = $parent_id ? Reshelfy_Product::resolve_container_id( $parent_id ) : 0;
 		$edit_link    = $container_id ? get_edit_post_link( $container_id ) : '';
 
 		if ( $edit_link ) {
-			$actions['relist_view_original'] = sprintf(
+			$actions['reshelfy_view_original'] = sprintf(
 				'<a href="%1$s">%2$s</a>',
 				esc_url( $edit_link ),
-				esc_html__( 'View original', 'relist-lite-for-woocommerce' )
+				esc_html__( 'View original', 'reshelfy-for-woocommerce' )
 			);
 		}
 
@@ -237,21 +237,21 @@ class ReList_Admin {
 			return;
 		}
 
-		$current = sanitize_key( wp_unslash( $_GET['relist_filter'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list-table filter dropdown, not a state-changing action.
+		$current = sanitize_key( wp_unslash( $_GET['reshelfy_filter'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list-table filter dropdown, not a state-changing action.
 
-		echo '<select name="relist_filter" id="relist_filter">';
-		echo '<option value="">' . esc_html__( 'All products', 'relist-lite-for-woocommerce' ) . '</option>';
+		echo '<select name="reshelfy_filter" id="reshelfy_filter">';
+		echo '<option value="">' . esc_html__( 'All products', 'reshelfy-for-woocommerce' ) . '</option>';
 		echo '<option value="return_items" ' . selected( $current, 'return_items', false ) . '>' .
-			esc_html__( 'ReList return items only', 'relist-lite-for-woocommerce' ) .
+			esc_html__( 'Reshelfy return items only', 'reshelfy-for-woocommerce' ) .
 			'</option>';
 		echo '<option value="has_returns" ' . selected( $current, 'has_returns', false ) . '>' .
-			esc_html__( 'Products with return items', 'relist-lite-for-woocommerce' ) .
+			esc_html__( 'Products with return items', 'reshelfy-for-woocommerce' ) .
 			'</option>';
 		echo '</select>';
 	}
 
 	/**
-	 * Filter the product list query based on the relist_filter dropdown.
+	 * Filter the product list query based on the reshelfy_filter dropdown.
 	 *
 	 * @param \WP_Query $query The current query.
 	 */
@@ -262,16 +262,16 @@ class ReList_Admin {
 			return;
 		}
 
-		$filter = sanitize_key( wp_unslash( $_GET['relist_filter'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list-table filter dropdown, not a state-changing action.
+		$filter = sanitize_key( wp_unslash( $_GET['reshelfy_filter'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list-table filter dropdown, not a state-changing action.
 
 		if ( 'return_items' === $filter ) {
 			$query->query_vars['meta_query'][] = array(
-				'key'   => '_is_return_item',
+				'key'   => '_reshelfy_is_return_item',
 				'value' => 'yes',
 			);
 		} elseif ( 'has_returns' === $filter ) {
 			$query->query_vars['meta_query'][] = array(
-				'key'   => '_relist_has_returns',
+				'key'   => '_reshelfy_has_returns',
 				'value' => 'yes',
 			);
 		}
@@ -293,10 +293,10 @@ class ReList_Admin {
 		}
 
 		wp_enqueue_style(
-			'relist-admin',
-			RELIST_PLUGIN_URL . 'admin/assets/relist-admin.css',
+			'reshelfy-admin',
+			RESHELFY_PLUGIN_URL . 'admin/assets/reshelfy-admin.css',
 			array(),
-			RELIST_VERSION
+			RESHELFY_VERSION
 		);
 
 		// The product list only needs the styles (Returns column, return item label).
@@ -305,20 +305,20 @@ class ReList_Admin {
 		}
 
 		wp_enqueue_script(
-			'relist-admin',
-			RELIST_PLUGIN_URL . 'admin/assets/relist-admin.js',
+			'reshelfy-admin',
+			RESHELFY_PLUGIN_URL . 'admin/assets/reshelfy-admin.js',
 			// selectWoo is WooCommerce's own bundled select2 fork; it's already
 			// registered on this screen by Woo's own Product Data meta box
 			// (categories, tags, attributes, linked products all use it).
 			array( 'jquery', 'selectWoo' ),
-			RELIST_VERSION,
+			RESHELFY_VERSION,
 			true
 		);
 
 		// For a variable product, localize each variation's price so the "Add a
 		// return item" form can show it as a live hint once a variation is picked,
 		// and so the price field can be validated against it client-side (the
-		// authoritative check still happens server-side in ReList_Product).
+		// authoritative check still happens server-side in Reshelfy_Product).
 		$product                = wc_get_product( get_the_ID() );
 		$variation_prices       = array();
 		$variation_price_values = array();
@@ -337,31 +337,31 @@ class ReList_Admin {
 		}
 
 		wp_localize_script(
-			'relist-admin',
-			'relistAdmin',
+			'reshelfy-admin',
+			'reshelfyAdmin',
 			array(
 				'ajaxUrl'              => admin_url( 'admin-ajax.php' ),
-				'nonce'                => wp_create_nonce( 'relist_admin_nonce' ),
+				'nonce'                => wp_create_nonce( 'reshelfy_admin_nonce' ),
 				'productId'            => get_the_ID(),
 				'variationPrices'      => $variation_prices,
 				'variationPriceValues' => $variation_price_values,
 				'originalPriceValue'   => $original_price_value,
 				'i18n'                 => array(
-					'addTitle'             => __( 'Add a return item', 'relist-lite-for-woocommerce' ),
-					'addButton'            => __( 'Add return item', 'relist-lite-for-woocommerce' ),
-					'editTitle'            => __( 'Edit return item', 'relist-lite-for-woocommerce' ),
-					'saveChanges'          => __( 'Save changes', 'relist-lite-for-woocommerce' ),
-					'confirmDelete'        => __( 'Are you sure you want to delete this return item? This cannot be undone.', 'relist-lite-for-woocommerce' ),
-					'saving'               => __( 'Saving…', 'relist-lite-for-woocommerce' ),
-					'saved'                => __( 'Saved!', 'relist-lite-for-woocommerce' ),
-					'error'                => __( 'Something went wrong. Please try again.', 'relist-lite-for-woocommerce' ),
-					'selectCondition'      => __( 'Please select a condition.', 'relist-lite-for-woocommerce' ),
+					'addTitle'             => __( 'Add a return item', 'reshelfy-for-woocommerce' ),
+					'addButton'            => __( 'Add return item', 'reshelfy-for-woocommerce' ),
+					'editTitle'            => __( 'Edit return item', 'reshelfy-for-woocommerce' ),
+					'saveChanges'          => __( 'Save changes', 'reshelfy-for-woocommerce' ),
+					'confirmDelete'        => __( 'Are you sure you want to delete this return item? This cannot be undone.', 'reshelfy-for-woocommerce' ),
+					'saving'               => __( 'Saving…', 'reshelfy-for-woocommerce' ),
+					'saved'                => __( 'Saved!', 'reshelfy-for-woocommerce' ),
+					'error'                => __( 'Something went wrong. Please try again.', 'reshelfy-for-woocommerce' ),
+					'selectCondition'      => __( 'Please select a condition.', 'reshelfy-for-woocommerce' ),
 					/* translators: %s: condition label, e.g. "Acceptable" */
-					'retiredCondition'     => __( '%s (no longer offered)', 'relist-lite-for-woocommerce' ),
-					'invalidPrice'         => __( 'Please enter a valid price.', 'relist-lite-for-woocommerce' ),
-					'selectVariation'      => __( 'Please select which variation this return item is for.', 'relist-lite-for-woocommerce' ),
-					'originalPricePrefix'  => __( 'Original price:', 'relist-lite-for-woocommerce' ),
-					'priceExceedsOriginal' => __( 'Price cannot be greater than the original product price.', 'relist-lite-for-woocommerce' ),
+					'retiredCondition'     => __( '%s (no longer offered)', 'reshelfy-for-woocommerce' ),
+					'invalidPrice'         => __( 'Please enter a valid price.', 'reshelfy-for-woocommerce' ),
+					'selectVariation'      => __( 'Please select which variation this return item is for.', 'reshelfy-for-woocommerce' ),
+					'originalPricePrefix'  => __( 'Original price:', 'reshelfy-for-woocommerce' ),
+					'priceExceedsOriginal' => __( 'Price cannot be greater than the original product price.', 'reshelfy-for-woocommerce' ),
 				),
 			)
 		);
@@ -371,10 +371,10 @@ class ReList_Admin {
 	 * AJAX: Save (create or update) a return item.
 	 */
 	public static function ajax_save_return_item(): void {
-		check_ajax_referer( 'relist_admin_nonce', 'nonce' );
+		check_ajax_referer( 'reshelfy_admin_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'relist-lite-for-woocommerce' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'reshelfy-for-woocommerce' ) ), 403 );
 		}
 
 		$parent_id      = absint( $_POST['parent_id'] ?? 0 );
@@ -389,13 +389,13 @@ class ReList_Admin {
 
 		if ( $return_item_id ) {
 			// Update existing.
-			$result = ReList_Product::update( $return_item_id, $data );
+			$result = Reshelfy_Product::update( $return_item_id, $data );
 		} else {
 			// Create new. $parent_id may be a simple product ID or a variation ID.
 			if ( ! $parent_id ) {
-				wp_send_json_error( array( 'message' => __( 'Invalid product.', 'relist-lite-for-woocommerce' ) ), 400 );
+				wp_send_json_error( array( 'message' => __( 'Invalid product.', 'reshelfy-for-woocommerce' ) ), 400 );
 			}
-			$result = ReList_Product::create( $parent_id, $data );
+			$result = Reshelfy_Product::create( $parent_id, $data );
 		}
 
 		if ( is_wp_error( $result ) ) {
@@ -404,7 +404,7 @@ class ReList_Admin {
 
 		wp_send_json_success(
 			array(
-				'message'        => __( 'Return item saved.', 'relist-lite-for-woocommerce' ),
+				'message'        => __( 'Return item saved.', 'reshelfy-for-woocommerce' ),
 				'return_item_id' => is_int( $result ) ? $result : $return_item_id,
 			)
 		);
@@ -414,24 +414,24 @@ class ReList_Admin {
 	 * AJAX: Delete a return item.
 	 */
 	public static function ajax_delete_return_item(): void {
-		check_ajax_referer( 'relist_admin_nonce', 'nonce' );
+		check_ajax_referer( 'reshelfy_admin_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'relist-lite-for-woocommerce' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'reshelfy-for-woocommerce' ) ), 403 );
 		}
 
 		$return_item_id = absint( $_POST['return_item_id'] ?? 0 );
 
 		if ( ! $return_item_id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid return item.', 'relist-lite-for-woocommerce' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid return item.', 'reshelfy-for-woocommerce' ) ), 400 );
 		}
 
-		$result = ReList_Product::delete( $return_item_id );
+		$result = Reshelfy_Product::delete( $return_item_id );
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Return item deleted.', 'relist-lite-for-woocommerce' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Return item deleted.', 'reshelfy-for-woocommerce' ) ) );
 	}
 }
