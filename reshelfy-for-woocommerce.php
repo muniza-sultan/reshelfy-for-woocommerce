@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Reshelfy – Sell Returned Items for WooCommerce
+ * Plugin Name:       Reshelfy - Sell Returned Items for WooCommerce
  * Description:       Turn returned products into new sales. List open-box and used items directly on the original product page.
  * Version:           1.0.0
  * Author:            Muniza Sultan
