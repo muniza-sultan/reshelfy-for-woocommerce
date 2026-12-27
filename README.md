@@ -46,6 +46,7 @@ Needs the `svn` command in Git Bash (TortoiseSVN with "command line client tools
 bin/release.sh --dry-run   # build and show exactly what would be sent; changes nothing
 bin/release.sh             # same, then asks before committing trunk/, tags/<version>/ and assets/
 bin/release.sh --assets    # only update the banner, icon and screenshots from .wordpress-org/
+bin/release.sh --readme    # only update readme.txt (trunk/ + the current tag), for documentation fixes; no new version
 ```
 
 The script stops if there are uncommitted git changes, or if `tags/<version>` already exists on WordPress.org (tags can't be replaced). After a release it tags the git commit with the version.
