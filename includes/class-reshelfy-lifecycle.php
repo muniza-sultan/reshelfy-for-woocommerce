@@ -142,12 +142,15 @@ class Reshelfy_Lifecycle {
 
 		if ( 'product' === get_post_type( $post_id ) ) {
 			// Query variations directly: a trashed variable product can't always be
-			// loaded through wc_get_product().
+			// loaded through wc_get_product(). Include trashed variations too:
+			// WooCommerce trashes a variable product's variations at the same moment
+			// as the product itself, and 'any' would leave them (and their return
+			// items) out.
 			$children = get_posts(
 				array(
 					'post_type'      => 'product_variation',
 					'post_parent'    => $post_id,
-					'post_status'    => 'any',
+					'post_status'    => array( 'publish', 'private', 'draft', 'pending', 'future', 'trash' ),
 					'posts_per_page' => -1,
 					'fields'         => 'ids',
 				)

@@ -20,3 +20,11 @@ composer.json
 composer.lock
 phpcs.xml.dist
 README.md
+tests
+package.json
+package-lock.json
+.wp-env.json
+.wp-env.override.json
+phpunit.xml.dist
+phpstan.neon.dist
+.phpunit.result.cache

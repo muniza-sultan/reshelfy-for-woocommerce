@@ -26,6 +26,7 @@ The WordPress.org listing text lives in [`readme.txt`](readme.txt). Reshelfy is 
 | `.distignore` | Everything that must never ship in the plugin |
 | `bin/deploy.sh` | Builds a clean copy and installs it into local WordPress |
 | `bin/release.sh` | Builds the same clean copy and releases it to WordPress.org SVN |
+| `bin/test.sh`, `tests/` | Automated checks and PHPUnit tests (see below) |
 
 ## Local deploy
 
@@ -47,6 +48,29 @@ The script will:
 To use a different WordPress install, copy `.deploy.env.example` to `.deploy.env` and edit it. `.deploy.env` is git-ignored.
 
 **Edit the code here, never in the plugins folder.** Every deploy overwrites that folder.
+
+## Automated tests
+
+Everything runs in a throwaway WordPress + WooCommerce in Docker ([wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/)), never on the XAMPP site. Needs Docker Desktop running and Node.js; PHP and Composer run inside the containers.
+
+```bash
+bin/test.sh                  # static checks + PHPUnit integration tests
+bin/test.sh --static         # PHP syntax, PHPCS (WordPress standards), PHPStan level 5
+bin/test.sh --unit           # PHPUnit only; e.g. bin/test.sh --unit --filter Lifecycle
+bin/test.sh --plugin-check   # Plugin Check on the clean build, as WordPress.org reviewers run it
+bin/test.sh --stop           # stop the containers
+```
+
+The first run downloads WordPress, WooCommerce and the PHP tools (a few minutes); later runs take about a minute. The test WordPress is at http://localhost:8889 while it runs.
+
+| Test file | Covers |
+|---|---|
+| `tests/test-return-items.php` | creating, updating, listing and deleting return items; price cap (incl. sale and variation prices); validation |
+| `tests/test-sku.php` | `-R1`/`-R2` numbering, ID fallback, both SKU filters, taken or empty filtered SKUs |
+| `tests/test-lifecycle.php` | trash → draft, restore, permanent delete, variable products, single variations |
+| `tests/test-cart-and-visibility.php` | cart validation, hidden from shop queries and the REST API, condition in the cart |
+| `tests/test-conditions.php` | built-in grades, the readme's filter example, removed conditions, junk filter output |
+| `tests/test-uninstall.php` | uninstall removes all plugin data and keeps the store's products |
 
 ## Releasing to WordPress.org
 

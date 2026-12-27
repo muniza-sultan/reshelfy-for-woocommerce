@@ -16,3 +16,5 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
+/.phpunit.result.cache
+/.wp-env.override.json
