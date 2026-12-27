@@ -1,8 +1,21 @@
 # Reshelfy - Sell Returned Items for WooCommerce
 
+![Reshelfy banner](.wordpress-org/banner-1544x500.png)
+
+[![WordPress plugin version](https://img.shields.io/wordpress/plugin/v/reshelfy-for-woocommerce)](https://wordpress.org/plugins/reshelfy-for-woocommerce/)
+[![Tested up to](https://img.shields.io/wordpress/plugin/tested/reshelfy-for-woocommerce)](https://wordpress.org/plugins/reshelfy-for-woocommerce/)
+[![License: GPL v2 or later](https://img.shields.io/badge/license-GPLv2%2B-blue)](license.txt)
+
 Turn returned products into new sales. List open-box and used items directly on the original WooCommerce product page, behind a collapsible "More buying options" panel.
 
-The WordPress.org listing text lives in [`readme.txt`](readme.txt).
+**Install it from WordPress.org:** https://wordpress.org/plugins/reshelfy-for-woocommerce/
+
+| | |
+|---|---|
+| ![The Reshelfy box on the product edit screen](.wordpress-org/screenshot-1.png) | ![The panel expanded on the product page](.wordpress-org/screenshot-4.png) |
+| The Reshelfy box on the product edit screen | The panel on the product page |
+
+The WordPress.org listing text lives in [`readme.txt`](readme.txt). Reshelfy is an independent plugin, not affiliated with WooCommerce or Automattic.
 
 ## Repo layout
 
