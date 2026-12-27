@@ -6,6 +6,8 @@
 #   bin/release.sh             build, stage trunk/ + tags/<version>/ + assets/, confirm, commit
 #   bin/release.sh --dry-run   do everything except the commit, then undo the staged changes
 #   bin/release.sh --assets    update only assets/ (banner, icon, screenshots); no new version
+#   bin/release.sh --readme    update only readme.txt in trunk/ and the current tag; no new version
+#                              (for documentation fixes; the Stable tag must stay the same)
 #
 # Settings: defaults below, overridable in .deploy.env (see .deploy.env.example)
 # or as environment variables:
@@ -33,12 +35,14 @@ SVN_USER="${SVN_USER:-munizasultan}"
 DRY_RUN=0
 ASSETS_ONLY=0
 ALLOW_DIRTY=0
+README_ONLY=0
 for arg in "$@"; do
 	case "$arg" in
 		--dry-run)     DRY_RUN=1 ;;
 		--assets)      ASSETS_ONLY=1 ;;
 		--allow-dirty) ALLOW_DIRTY=1 ;;
-		-h|--help)     sed -n '3,19p' "$0"; exit 0 ;;
+		--readme)      README_ONLY=1 ;;
+		-h|--help)     sed -n '3,21p' "$0"; exit 0 ;;
 		*) echo "Unknown option: $arg" >&2; exit 1 ;;
 	esac
 done
@@ -57,7 +61,7 @@ fi
 
 # --- 2. Build (version check, PHP syntax check, clean copy) ------------------
 VERSION="$(grep -m1 -E '^Stable tag:' readme.txt | sed -E 's/Stable tag:[[:space:]]*//' | tr -d '\r[:space:]')"
-if [ "$ASSETS_ONLY" -eq 0 ]; then
+if [ "$ASSETS_ONLY" -eq 0 ] && [ "$README_ONLY" -eq 0 ]; then
 	step "Building $SLUG $VERSION"
 	bin/deploy.sh --build
 fi
@@ -72,6 +76,33 @@ cd "$SVN_DIR"
 step "Updating the SVN checkout"
 svn update --quiet
 mkdir -p trunk tags assets
+
+# --- Readme-only update: readme.txt in trunk/ and in the current tag ---------
+if [ "$README_ONLY" -eq 1 ]; then
+	[ -d "tags/$VERSION" ] || fail "tags/$VERSION doesn't exist on WordPress.org yet. Release $VERSION first with bin/release.sh."
+	LIVE_TAG="$(grep -m1 -E '^Stable tag:' trunk/readme.txt | sed -E 's/Stable tag:[[:space:]]*//' | tr -d '\r[:space:]')"
+	[ "$LIVE_TAG" = "$VERSION" ] || fail "readme.txt says Stable tag $VERSION but the live one is $LIVE_TAG. A version change needs a full release: bin/release.sh"
+	step "Staging readme.txt in trunk/ and tags/$VERSION/"
+	cp "$ROOT/readme.txt" trunk/readme.txt
+	cp "$ROOT/readme.txt" "tags/$VERSION/readme.txt"
+	if [ -z "$(svn status trunk tags)" ]; then echo "readme.txt is already up to date on WordPress.org."; exit 0; fi
+	svn diff trunk/readme.txt | sed -n '1,80p'
+	echo
+	if [ "$DRY_RUN" -eq 1 ]; then
+		svn revert --quiet trunk/readme.txt "tags/$VERSION/readme.txt"
+		step "Dry run: nothing was committed, and the checkout is back as it was."
+		exit 0
+	fi
+	read -r -p "Update readme.txt for $VERSION on WordPress.org? [y/N] " answer
+	case "$answer" in
+		y|Y|yes|YES) ;;
+		*) svn revert --quiet trunk/readme.txt "tags/$VERSION/readme.txt"; echo "Cancelled. Nothing was committed."; exit 0 ;;
+	esac
+	step "Committing as $SVN_USER (svn will ask for your SVN password)"
+	svn commit --username "$SVN_USER" -m "Update readme for $VERSION" trunk/readme.txt "tags/$VERSION/readme.txt"
+	step "Done. The plugin page updates within a few minutes: https://wordpress.org/plugins/$SLUG/"
+	exit 0
+fi
 
 # Copy $1/* into $2 so that $2 ends up exactly like $1, then tell svn what was
 # added and what was removed. $2 must already be under version control.

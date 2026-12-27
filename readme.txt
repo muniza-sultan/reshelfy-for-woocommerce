@@ -87,7 +87,18 @@ Yes. All markup uses `reshelfy-` prefixed classes, and the panel exposes CSS cus
 
 == Hooks & Filters ==
 
-`reshelfy_conditions` - filters the list of condition grades. Receives an array of `key => label`. Removing a condition only stops it being offered for new return items: existing items keep it, and its label, until you edit them.
+`reshelfy_conditions` - filters the list of condition grades. Receives an array of `key => label`. The built-in keys are `like_new`, `very_good`, `good` and `acceptable`.
+
+Example: rename a grade, add one and remove one:
+
+    add_filter( 'reshelfy_conditions', function ( $conditions ) {
+        $conditions['like_new']    = 'Open box';     // rename
+        $conditions['refurbished'] = 'Refurbished';  // add
+        unset( $conditions['acceptable'] );          // remove
+        return $conditions;
+    } );
+
+Keys may use lowercase letters, numbers and underscores. The key is what is saved on each return item, so change labels freely, but keep a key once items use it. Removing a condition only stops it being offered for new return items: existing items keep it, and its label, until you edit them.
 
 `reshelfy_sku_prefix` - filters the letters before the running number in a return item's SKU. Default `R`. Receives the prefix and the original product.
 
@@ -103,7 +114,11 @@ Example: `add_filter( 'reshelfy_panel_label', function () { return 'Open-box dea
 
 `reshelfy_panel_subtitle` - filters the text shown above the list of return items. Receives the default text and the product (or, for a variable product, the selected variation).
 
+Example: `add_filter( 'reshelfy_panel_subtitle', function () { return 'Checked, graded and ready to ship.'; } );`
+
 `reshelfy_load_frontend_styles` - return `false` to stop the plugin's stylesheet from loading. The panel's JavaScript still loads, since the toggle needs it.
+
+Example: `add_filter( 'reshelfy_load_frontend_styles', '__return_false' );`
 
 CSS custom properties, declared on `.reshelfy-panel`: `--reshelfy-accent`, `--reshelfy-accent-hover`, `--reshelfy-radius`, `--reshelfy-item-radius`, `--reshelfy-border-color`, `--reshelfy-item-border-color`, `--reshelfy-bg`, `--reshelfy-item-bg`, `--reshelfy-text-muted`, `--reshelfy-price-color`, `--reshelfy-badge-bg`, `--reshelfy-badge-color`.
 
