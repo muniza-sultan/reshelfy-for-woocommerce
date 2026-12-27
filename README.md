@@ -12,6 +12,7 @@ The WordPress.org listing text lives in [`readme.txt`](readme.txt).
 | `.wordpress-org/` | Banner, icon and screenshots for the WordPress.org SVN `assets/` folder (not shipped in the plugin) |
 | `.distignore` | Everything that must never ship in the plugin |
 | `bin/deploy.sh` | Builds a clean copy and installs it into local WordPress |
+| `bin/release.sh` | Builds the same clean copy and releases it to WordPress.org SVN |
 
 ## Local deploy
 
@@ -34,12 +35,27 @@ To use a different WordPress install, copy `.deploy.env.example` to `.deploy.env
 
 **Edit the code here, never in the plugins folder.** Every deploy overwrites that folder.
 
-## Releasing a new version
+## Releasing to WordPress.org
+
+Plugin page: https://wordpress.org/plugins/reshelfy-for-woocommerce/
+SVN: `https://plugins.svn.wordpress.org/reshelfy-for-woocommerce`, checked out at `D:\wordpress-plugin\reshelfy-svn` (change it with `SVN_DIR` in `.deploy.env`).
+
+Needs the `svn` command in Git Bash (TortoiseSVN with "command line client tools" ticked). svn asks for your **SVN password** when committing; set it at profiles.wordpress.org → Account & Security. It is not your WordPress.org login.
+
+```bash
+bin/release.sh --dry-run   # build and show exactly what would be sent; changes nothing
+bin/release.sh             # same, then asks before committing trunk/, tags/<version>/ and assets/
+bin/release.sh --assets    # only update the banner, icon and screenshots from .wordpress-org/
+```
+
+The script stops if there are uncommitted git changes, or if `tags/<version>` already exists on WordPress.org (tags can't be replaced). After a release it tags the git commit with the version.
+
+### Releasing a new version
 
 1. Bump the version in the plugin header, `RESHELFY_VERSION` and `Stable tag` in `readme.txt`, and add a changelog entry.
 2. `bin/deploy.sh` and test on the local site (run the Plugin Check plugin too).
-3. Commit and tag: `git tag 1.0.1`.
-4. Push to WordPress.org SVN. This step comes once SVN access is approved; it will reuse the same `.distignore` build.
+3. Commit.
+4. `bin/release.sh --dry-run`, check the list, then `bin/release.sh`.
 
 ## License
 
