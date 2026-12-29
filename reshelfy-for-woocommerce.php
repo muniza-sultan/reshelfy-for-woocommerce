@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Reshelfy - Sell Returned Items for WooCommerce
  * Description:       Turn returned products into new sales. List open-box and used items directly on the original product page.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Muniza Sultan
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Plugin constants.
  */
-define( 'RESHELFY_VERSION', '1.0.0' );
+define( 'RESHELFY_VERSION', '1.0.1' );
 define( 'RESHELFY_PLUGIN_FILE', __FILE__ );
 define( 'RESHELFY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RESHELFY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

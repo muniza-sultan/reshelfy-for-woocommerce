@@ -4,7 +4,7 @@ Tags:              woocommerce, returns, open box, used products, refurbished
 Requires at least: 6.5
 Tested up to:      7.2
 Requires PHP:      8.0
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,10 +136,19 @@ Example:
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: return items no longer appear in the WooCommerce REST API product list (`/wc/v3/products`).
+* Fix: trashing a variable product now also unpublishes the return items of its variations, and restoring it publishes them again.
+* Fix: safer handling of products in the variation picker and when copying a variation's attributes.
+* Tweak: tidied how the plugin hooks into product list filtering and search (no visible change).
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Keeps return items out of the REST API product list and handles trashed variable products correctly. Recommended for all users.
 
 = 1.0.0 =
 Initial release.
