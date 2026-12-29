@@ -1,0 +1,83 @@
+# Runs the same checks as bin/test.sh on every push and pull request,
+# in wp-env (Docker) on GitHub's Ubuntu runners.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static checks (PHPCS, PHPStan, syntax)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: bash bin/test.sh --static
+
+      - name: Upload the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-checks-log
+          path: test-results/
+
+  phpunit:
+    name: PHPUnit (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: newest - latest WordPress and WooCommerce, PHP 8.3
+            slug: newest
+            override: '{"phpVersion":"8.3"}'
+            fresh_composer: false
+
+          - name: oldest supported - WordPress 6.5, WooCommerce 8.0, PHP 8.0
+            slug: oldest
+            override: '{"core":"https://wordpress.org/wordpress-6.5.zip","phpVersion":"8.0","plugins":["https://downloads.wordpress.org/plugin/woocommerce.8.0.0.zip","."]}'
+            # composer.lock is resolved for a newer PHP (doctrine/instantiator 2.x needs 8.1),
+            # so let Composer pick test-tool versions that run on PHP 8.0.
+            fresh_composer: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Pick the WordPress, WooCommerce and PHP versions
+        run: echo '${{ matrix.override }}' > .wp-env.override.json
+
+      - name: Resolve test tools for this PHP version
+        if: matrix.fresh_composer
+        run: rm composer.lock
+
+      - run: bash bin/test.sh --unit
+
+      - name: Upload the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpunit-${{ matrix.slug }}-log
+          path: test-results/

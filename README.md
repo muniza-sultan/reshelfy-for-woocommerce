@@ -2,6 +2,7 @@
 
 ![Reshelfy banner](.wordpress-org/banner-1544x500.png)
 
+[![Tests](https://github.com/muniza-sultan/reshelfy-for-woocommerce/actions/workflows/tests.yml/badge.svg)](https://github.com/muniza-sultan/reshelfy-for-woocommerce/actions/workflows/tests.yml)
 [![WordPress plugin version](https://img.shields.io/wordpress/plugin/v/reshelfy-for-woocommerce)](https://wordpress.org/plugins/reshelfy-for-woocommerce/)
 [![Tested up to](https://img.shields.io/wordpress/plugin/tested/reshelfy-for-woocommerce)](https://wordpress.org/plugins/reshelfy-for-woocommerce/)
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPLv2%2B-blue)](license.txt)
@@ -71,6 +72,16 @@ The first run downloads WordPress, WooCommerce and the PHP tools (a few minutes)
 | `tests/test-cart-and-visibility.php` | cart validation, hidden from shop queries and the REST API, condition in the cart |
 | `tests/test-conditions.php` | built-in grades, the readme's filter example, removed conditions, junk filter output |
 | `tests/test-uninstall.php` | uninstall removes all plugin data and keeps the store's products |
+
+### On GitHub
+
+[`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs the same `bin/test.sh` on every push to `main` and every pull request:
+
+- static checks, once
+- PHPUnit on the **newest** WordPress and WooCommerce, PHP 8.3
+- PHPUnit on the **oldest supported** versions: WordPress 6.5, WooCommerce 8.0, PHP 8.0 (the readme's "Requires at least")
+
+Each job's log is attached to the run (Actions → the run → Artifacts).
 
 ## Releasing to WordPress.org
 
