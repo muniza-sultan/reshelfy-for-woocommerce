@@ -22,6 +22,10 @@ cd "$ROOT"
 # Git Bash would otherwise rewrite container paths like /var/www/html into Windows paths.
 export MSYS_NO_PATHCONV=1
 
+# Keep a copy of everything this run prints, for sharing or reading later.
+mkdir -p test-results
+exec > >(tee test-results/last-run.log) 2>&1
+
 step() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 ok()   { printf '\033[1;32m✓\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
@@ -50,11 +54,10 @@ if [ "$MODE" = "stop" ]; then
 	exit 0
 fi
 
-# Start the test WordPress if it isn't running yet.
-if ! "${WP_ENV[@]}" run tests-cli true >/dev/null 2>&1; then
-	step "Starting the test WordPress with WooCommerce (first start takes a few minutes)"
-	"${WP_ENV[@]}" start
-fi
+# Start the test WordPress, or apply changes to .wp-env.json if it is already running.
+# (Quick when nothing changed; the very first start takes a few minutes.)
+step "Starting the test WordPress with WooCommerce"
+"${WP_ENV[@]}" start
 
 IN_PLUGIN=("${WP_ENV[@]}" run tests-cli --env-cwd="wp-content/plugins/$SLUG")
 

@@ -33,7 +33,7 @@ class Reshelfy_Admin {
 
 		// Admin product list filter dropdown.
 		add_action( 'restrict_manage_posts', array( __CLASS__, 'add_filter_dropdown' ) );
-		add_filter( 'parse_query', array( __CLASS__, 'filter_by_return_items' ) );
+		add_action( 'parse_query', array( __CLASS__, 'filter_by_return_items' ) );
 
 		// Enqueue admin assets.
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
@@ -93,7 +93,7 @@ class Reshelfy_Admin {
 
 		foreach ( $product->get_children() as $variation_id ) {
 			$variation = wc_get_product( $variation_id );
-			if ( ! $variation ) {
+			if ( ! $variation instanceof \WC_Product_Variation ) {
 				continue;
 			}
 
@@ -328,7 +328,7 @@ class Reshelfy_Admin {
 			foreach ( $product->get_children() as $variation_id ) {
 				$variation = wc_get_product( $variation_id );
 				if ( $variation ) {
-					$variation_prices[ $variation_id ]       = wp_kses_post( wc_price( $variation->get_price() ) );
+					$variation_prices[ $variation_id ]       = wp_kses_post( wc_price( (float) $variation->get_price() ) );
 					$variation_price_values[ $variation_id ] = (float) $variation->get_price();
 				}
 			}

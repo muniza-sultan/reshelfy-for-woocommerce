@@ -25,7 +25,14 @@ require_once $reshelfy_tests_dir . '/includes/functions.php';
 tests_add_filter(
 	'muplugins_loaded',
 	function () {
-		require WP_PLUGIN_DIR . '/woocommerce/woocommerce.php';
+		// wp-env names a downloaded plugin's folder after its zip, so find WooCommerce
+		// rather than assume its folder is exactly "woocommerce".
+		$reshelfy_wc = glob( WP_PLUGIN_DIR . '/woocommerce*/woocommerce.php' );
+		if ( empty( $reshelfy_wc ) ) {
+			echo 'WooCommerce is not installed in the test WordPress (' . WP_PLUGIN_DIR . "). Run: npx wp-env start --update\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			exit( 1 );
+		}
+		require $reshelfy_wc[0];
 		require dirname( __DIR__ ) . '/reshelfy-for-woocommerce.php';
 	}
 );

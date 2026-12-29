@@ -26,7 +26,7 @@ class Reshelfy_Security {
 		add_filter( 'woocommerce_product_query_meta_query', array( __CLASS__, 'exclude_from_product_query' ) );
 
 		// Exclude from standard WP search.
-		add_filter( 'pre_get_posts', array( __CLASS__, 'exclude_from_wp_search' ) );
+		add_action( 'pre_get_posts', array( __CLASS__, 'exclude_from_wp_search' ) );
 
 		// Exclude from WooCommerce REST API products endpoint (list queries).
 		add_filter( 'woocommerce_rest_product_query', array( __CLASS__, 'exclude_from_rest_api' ), 10, 2 );

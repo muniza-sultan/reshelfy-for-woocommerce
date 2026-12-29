@@ -61,6 +61,12 @@ class Reshelfy_Product {
 		 * @since 1.0.0
 		 * @param array<string, string> $conditions Condition key => label.
 		 */
+		/**
+		 * A filter callback can return anything, whatever the docblock above says,
+		 * so the result is checked below.
+		 *
+		 * @var mixed $filtered
+		 */
 		$filtered = apply_filters( 'reshelfy_conditions', $defaults );
 
 		if ( ! is_array( $filtered ) ) {
@@ -160,7 +166,7 @@ class Reshelfy_Product {
 		// onto the return item as fixed (non-variation) product attributes, so they
 		// show in its own "Additional information" tab -- otherwise that context is
 		// lost entirely once it's a standalone simple product.
-		if ( $parent->is_type( 'variation' ) ) {
+		if ( $parent instanceof \WC_Product_Variation ) {
 			$return_product->set_attributes( self::build_variation_attributes( $parent, $top_level ) );
 		}
 
