@@ -50,12 +50,15 @@ jobs:
             override: '{"phpVersion":"8.3"}'
             fresh_composer: false
 
-          - name: oldest supported - WordPress 6.5, WooCommerce 8.0, PHP 8.0
+          # PHP 8.0 can't run here any more: its last Docker images are based on
+          # Debian 11, whose package servers were retired after its support ended
+          # (August 2026). The oldest job runs on PHP 8.1; PHP 8.0 compatibility of
+          # the plugin's code is still checked by PHPCompatibility in the static job
+          # (phpcs.xml.dist, testVersion 8.0-).
+          - name: oldest supported - WordPress 6.5, WooCommerce 8.0, PHP 8.1
             slug: oldest
-            override: '{"core":"https://wordpress.org/wordpress-6.5.zip","phpVersion":"8.0","plugins":["https://downloads.wordpress.org/plugin/woocommerce.8.0.0.zip","."]}'
-            # composer.lock is resolved for a newer PHP (doctrine/instantiator 2.x needs 8.1),
-            # so let Composer pick test-tool versions that run on PHP 8.0.
-            fresh_composer: true
+            override: '{"core":"https://wordpress.org/wordpress-6.5.zip","phpVersion":"8.1","plugins":["https://downloads.wordpress.org/plugin/woocommerce.8.0.0.zip","."]}'
+            fresh_composer: false
     steps:
       - uses: actions/checkout@v4
 

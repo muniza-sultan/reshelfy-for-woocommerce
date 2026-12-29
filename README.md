@@ -79,7 +79,7 @@ The first run downloads WordPress, WooCommerce and the PHP tools (a few minutes)
 
 - static checks, once
 - PHPUnit on the **newest** WordPress and WooCommerce, PHP 8.3
-- PHPUnit on the **oldest supported** versions: WordPress 6.5, WooCommerce 8.0, PHP 8.0 (the readme's "Requires at least")
+- PHPUnit on the **oldest supported** versions: WordPress 6.5 and WooCommerce 8.0, on PHP 8.1. PHP 8.0 itself can no longer run in Docker (its images' Debian 11 package servers are retired), so the plugin's PHP 8.0 compatibility is checked statically by PHPCompatibility in the static job.
 
 Each job's log is attached to the run (Actions → the run → Artifacts).
 
