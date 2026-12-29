@@ -28,7 +28,10 @@ class Reshelfy_Security {
 		// Exclude from standard WP search.
 		add_action( 'pre_get_posts', array( __CLASS__, 'exclude_from_wp_search' ) );
 
-		// Exclude from WooCommerce REST API products endpoint (list queries).
+		// Exclude from WooCommerce REST API product lists. The current API (v2/v3,
+		// GET /wc/v3/products) runs woocommerce_rest_product_object_query; only the
+		// legacy v1 API runs woocommerce_rest_product_query, so hook both.
+		add_filter( 'woocommerce_rest_product_object_query', array( __CLASS__, 'exclude_from_rest_api' ), 10, 2 );
 		add_filter( 'woocommerce_rest_product_query', array( __CLASS__, 'exclude_from_rest_api' ), 10, 2 );
 
 		// Block direct REST reads of a single return item by ID (list filter above doesn't cover this).
@@ -127,7 +130,7 @@ class Reshelfy_Security {
 	 * @param \WP_REST_Request $request The REST request.
 	 * @return array
 	 */
-	public static function exclude_from_rest_api( array $args, \WP_REST_Request $request ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- $request is required by the woocommerce_rest_product_query hook signature.
+	public static function exclude_from_rest_api( array $args, \WP_REST_Request $request ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- $request is required by the woocommerce_rest_product_(object_)query hook signature.
 		$args['meta_query'][] = array(
 			'relation' => 'OR',
 			array(
